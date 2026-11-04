@@ -22,6 +22,10 @@ def alignobjects(
     silent=False,
     verbose=False,
     show=True,
+    findkwargs={
+        "max_control_points": 4,
+        "min_area": 5,
+    },
 ):
 
     logger = horno.log.getlogger(logger)
@@ -46,14 +50,18 @@ def alignobjects(
 
         try:
             T, (sourcexy, targetxy) = astroalign.find_transform(
-                dataI,
-                referencedataI,
-                max_control_points=20,
-                min_area=20,
+                dataI, referencedataI, **findkwargs
             )
+
         except:
+            if show:
+                horno.image.show(dataI)
             logger(name, "warning: unable to align %s." % fitsname)
             continue
+
+        if verbose:
+            logger(name, "found %d stars in reference image." % len(targetxy))
+            logger(name, "found %d stars in image." % len(sourcexy))
 
         ax = T.params[0, 0]
         ay = T.params[1, 0]
