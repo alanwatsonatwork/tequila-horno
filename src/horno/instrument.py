@@ -14,6 +14,10 @@ def detectortemperature(header):
     return 0.5 * (float(header["SDTTM"]) + float(header["EDTTM"]))
 
 
+def readmode(header):
+    return header["READMODE"]
+
+
 def datamin(header):
     return 0
 

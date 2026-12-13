@@ -32,14 +32,14 @@ _darkdata = {}
 _flatdata = None
 
 
-def _darkpath(exposuretime, detectortemperature, tag):
+def _darkpath(exposuretime, detectortemperature, readmode, tag):
     exposuretime = round(exposuretime)
     detectortemperature = _mapdetectortemperature(detectortemperature)
     if tag is None:
         tagtext = ""
     else:
         tagtext = "-%s" % tag
-    return "dark-%d@%+d%s.fits" % (exposuretime, detectortemperature, tagtext)
+    return "dark-%d@%+d@%s%s.fits" % (exposuretime, detectortemperature, readmode, tagtext)
 
 
 def _flatpath(tag):
@@ -50,18 +50,18 @@ def _flatpath(tag):
     return "flat%s.fits" % (tagtext)
 
 
-def _setdarkdata(exposuretime, detectortemperature, data):
+def _setdarkdata(exposuretime, detectortemperature, readmode, data):
     exposuretime = round(exposuretime)
     detectortemperature = _mapdetectortemperature(detectortemperature)
-    key = "%d@%+d" % (exposuretime, detectortemperature)
+    key = "%d@%+d@%s" % (exposuretime, detectortemperature, readmode)
     global _darkdata
     _darkdata[key] = data
 
 
-def _getdarkdata(exposuretime, detectortemperature):
+def _getdarkdata(exposuretime, detectortemperature, readmode):
     exposuretime = round(exposuretime)
     detectortemperature = _mapdetectortemperature(detectortemperature)
-    key = "%d@%+d" % (exposuretime, detectortemperature)
+    key = "%d@%+d@%s" % (exposuretime, detectortemperature, readmode)
     if key not in _darkdata:
         raise RuntimeError("no dark is available.")
     else:
@@ -85,6 +85,7 @@ def _getflatdata():
 def readdark(
     exposuretime,
     detectortemperature,
+    readmode,
     tag=None,
     name="readdark",
     logger=None,
@@ -92,7 +93,7 @@ def readdark(
     verbose=False,
 ):
     logger = horno.log.getlogger(logger)
-    path = _darkpath(exposuretime, detectortemperature, tag)
+    path = _darkpath(exposuretime, detectortemperature, readmode, tag)
     if not os.path.exists(path):
         raise RuntimeError("%s not found." % path)
     if verbose or not silent:
@@ -100,7 +101,7 @@ def readdark(
     data = horno.fits.readproductdata(
         path, name=name, logger=logger, silent=silent, verbose=verbose
     )
-    _setdarkdata(exposuretime, detectortemperature, data)
+    _setdarkdata(exposuretime, detectortemperature, readmode, data)
     return data
 
 
@@ -127,6 +128,7 @@ def readflat(
 def writedark(
     exposuretime,
     detectortemperature,
+    readmode,
     tag=None,
     name="writedark",
     logger=None,
@@ -134,8 +136,8 @@ def writedark(
     verbose=False,
 ):
     logger = horno.log.getlogger(logger)
-    path = _darkpath(exposuretime, detectortemperature, tag)
-    data = _getdarkdata(exposuretime, detectortemperature)
+    path = _darkpath(exposuretime, detectortemperature, readmode, tag)
+    data = _getdarkdata(exposuretime, detectortemperature, readmode)
     if verbose or not silent:
         logger(name, "writing %s." % (path))
     horno.fits.writeproduct(
@@ -168,6 +170,7 @@ def writeflat(
 def usefakedark(
     exposuretime,
     detectortemperature,
+    readmode,
     name="usefakedark",
     logger=None,
     silent=False,
@@ -177,7 +180,7 @@ def usefakedark(
     if verbose or not silent:
         logger(name, "using fake dark.")
     data = 0
-    _setdarkdata(exposuretime, detectortemperature, data)
+    _setdarkdata(exposuretime, detectortemperature, readmode, data)
     return data
 
 
@@ -276,6 +279,7 @@ def bake(
             data -= _getdarkdata(
                 horno.instrument.exposuretime(header),
                 horno.instrument.detectortemperature(header),
+                horno.instrument.readmode(header),
             )
 
         if doflat:
@@ -320,6 +324,7 @@ def bake(
 def makedark(
     fitspaths,
     exposuretime,
+    readmode,
     detectortemperature=None,
     fitspathsslice=None,
     tag=None,
@@ -338,14 +343,15 @@ def makedark(
     if verbose or not silent:
         logger(
             name,
-            "making %.0f second dark at %+.0f C from %s."
-            % (exposuretime, detectortemperature, fitspaths),
+            "making %.0f second dark for %+.0f C and readmode %s from %s."
+            % (exposuretime, detectortemperature, readmode, fitspaths),
         )
 
     fitspathlist = horno.path.getrawfitspaths(
         fitspaths,
         exposuretime=exposuretime,
         detectortemperature=detectortemperature,
+        readmode=readmode,
         fitspathsslice=fitspathsslice,
         name=name,
         logger=logger,
@@ -432,10 +438,11 @@ def makedark(
     if show:
         horno.image.show(data, zscale=True)
 
-    _setdarkdata(exposuretime, detectortemperature, data)
+    _setdarkdata(exposuretime, detectortemperature, readmode, data)
     writedark(
         exposuretime,
         detectortemperature,
+        readmode,
         tag,
         name="makedark",
         logger=logger,

@@ -9,6 +9,7 @@ def getrawfitspaths(
     detectortemperature=None,
     maxdetectortemperature=None,
     mindetectortemperature=None,
+    readmode=None,
     fitspathsslice=None,
     name=None,
     logger=None,
@@ -30,6 +31,10 @@ def getrawfitspaths(
 
     :param exposuretime: An exposure time as a number or ``None``. If it is not
         ``None``, then files which do not have that exposure time are eliminated
+        from the expanded list.
+
+    :param readmode: A read mode as a string or ``None``. If it is not
+        ``None``, then files which do not have that read mode are eliminated
         from the expanded list.
 
     :param fitspathsslice: A slice, either of the string ``"firsthalf"`` or
@@ -98,6 +103,17 @@ def getrawfitspaths(
                 )
             )
             >= mindetectortemperature
+        )
+    if readmode is not None:
+        fitspaths = list(
+            fitspath
+            for fitspath in fitspaths
+            if horno.instrument.readmode(
+                horno.fits.readrawheader(
+                    fitspath, name=name, logger=logger, verbose=verbose
+                )
+            )
+            == readmode
         )
     if fitspathsslice == "firsthalf":
         fitspathsslice = slice(None, len(fitspaths) // 2)
