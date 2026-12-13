@@ -481,6 +481,11 @@ def makeflat(
 
     headerlist = []
     datalist = []
+    fitsbasenamelist = []
+    medianlist = []
+    qlist = []
+    ulist = []
+    plist = []
     for fitspath in fitspathlist:
         fitsbasename = os.path.basename(fitspath)
         try:
@@ -539,7 +544,7 @@ def makeflat(
         if verbose:
             logger(
                 name,
-                "apparent polarization in flat is q = %+.3f u = %+.3f p = %.3f."
+                "apparent polarization in flat is q = %+.3f, u = %+.3f, and p = %.3f."
                 % (q, u, p),
             )
         if p > pmax:
@@ -560,9 +565,16 @@ def makeflat(
 
         headerlist.append(header)
         datalist.append(data)
+        fitsbasenamelist.append(fitsbasename)
+        medianlist.append(median)
+        qlist.append(q)
+        ulist.append(u)
+        plist.append(p)
 
     if verbose or not silent:
         logger(name, "averaging %d flats with rejection." % (len(datalist)))
+        for fitsbasename, median, q, u, p in zip(fitsbasenamelist, medianlist, qlist, ulist, plist):
+            logger(name, "%s: median = %.2f DN, q = %+.3f, u = %+.3f, and p = %.3f." % (fitsbasename, median, q, u, p))
 
     flatdata, flatsigma = horno.image.clippedmeanandsigma(datalist, sigma=3, axis=0)
 
