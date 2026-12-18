@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>horno.image &#8212; Horno  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../_static/alabaster.css?v=27fed22d" />
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="horno.instrument" href="horno.instrument.html" />
+    <link rel="prev" title="horno.fits" href="horno.fits.html" />
+   
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="module-horno.image">
+<span id="horno-image"></span><h1>horno.image<a class="headerlink" href="#module-horno.image" title="Link to this heading">¶</a></h1>
+<p>The <a class="reference internal" href="#module-horno.image" title="horno.image"><code class="xref py py-mod docutils literal notranslate"><span class="pre">horno.image</span></code></a> module contains utility routines for manipulating and showing images.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="horno.image.clippedmean">
+<span class="sig-prename descclassname"><span class="pre">horno.image.</span></span><span class="sig-name descname"><span class="pre">clippedmean</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">axis</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.image.clippedmean" title="Link to this definition">¶</a></dt>
+<dd><p>Return the sigma-clipped mean of the given data.</p>
+<p>This behaves exactly as:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">mean</span><span class="p">,</span> <span class="n">median</span><span class="p">,</span> <span class="n">sigma</span> <span class="o">=</span> <span class="n">sigmaclippedstats</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="n">sigma</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="n">axis</span><span class="p">)</span>
+<span class="k">return</span> <span class="n">mean</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>data</strong> – The data of which to calculate the statistics.</p></li>
+<li><p><strong>sigma</strong> – The number of standard deviations for the upper and lower
+clipping limits. Defaults to 3.0</p></li>
+<li><p><strong>axis</strong> – The axis along with to calculate the mean. Defaults to None.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The mean of the data after clipping.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="horno.image.clippedmeanandsigma">
+<span class="sig-prename descclassname"><span class="pre">horno.image.</span></span><span class="sig-name descname"><span class="pre">clippedmeanandsigma</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">axis</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.image.clippedmeanandsigma" title="Link to this definition">¶</a></dt>
+<dd><p>Return the sigma-clipped mean and standard deviation of the given data.</p>
+<p>This behaves exactly as:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">mean</span><span class="p">,</span> <span class="n">median</span><span class="p">,</span> <span class="n">sigma</span> <span class="o">=</span> <span class="n">sigmaclippedstats</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="n">sigma</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="n">axis</span><span class="p">)</span>
+<span class="k">return</span> <span class="n">mean</span><span class="p">,</span> <span class="n">sigma</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>data</strong> – The data of which to calculate the statistics.</p></li>
+<li><p><strong>sigma</strong> – The number of standard deviations for the upper and lower
+clipping limits. Defaults to 3.0</p></li>
+<li><p><strong>axis</strong> – The axis along with to calculate the mean and standard deviation. Defaults to None.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The mean and standard deviation of the data after clipping.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="horno.image.clippedsigma">
+<span class="sig-prename descclassname"><span class="pre">horno.image.</span></span><span class="sig-name descname"><span class="pre">clippedsigma</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">axis</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.image.clippedsigma" title="Link to this definition">¶</a></dt>
+<dd><p>Return the sigma-clipped standard deviation of the given data.</p>
+<p>This behaves exactly as:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">mean</span><span class="p">,</span> <span class="n">median</span><span class="p">,</span> <span class="n">sigma</span> <span class="o">=</span> <span class="n">sigmaclippedstats</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="n">sigma</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="n">axis</span><span class="p">)</span>
+<span class="k">return</span> <span class="n">sigma</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>data</strong> – The data of which to calculate the statistics.</p></li>
+<li><p><strong>sigma</strong> – The number of standard deviations for the upper and lower
+clipping limits. Defaults to 3.0</p></li>
+<li><p><strong>axis</strong> – The axis along with to calculate the standard deviation. Defaults to None.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The standard deviation of the data after clipping.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="horno.image.dataI">
+<span class="sig-prename descclassname"><span class="pre">horno.image.</span></span><span class="sig-name descname"><span class="pre">dataI</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.image.dataI" title="Link to this definition">¶</a></dt>
+<dd><p>Return the I plane of a split image.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – A split image.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The I plane of the given data image.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="horno.image.dataQ">
+<span class="sig-prename descclassname"><span class="pre">horno.image.</span></span><span class="sig-name descname"><span class="pre">dataQ</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.image.dataQ" title="Link to this definition">¶</a></dt>
+<dd><p>Return the Q plane of a split image.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – A split image.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The Q plane of the given data image.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="horno.image.dataU">
+<span class="sig-prename descclassname"><span class="pre">horno.image.</span></span><span class="sig-name descname"><span class="pre">dataU</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.image.dataU" title="Link to this definition">¶</a></dt>
+<dd><p>Return the U plane of a split image.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – A split image.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The U plane of the given data image.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="horno.image.makedataIQU">
+<span class="sig-prename descclassname"><span class="pre">horno.image.</span></span><span class="sig-name descname"><span class="pre">makedataIQU</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dataI</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataQ</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataU</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.image.makedataIQU" title="Link to this definition">¶</a></dt>
+<dd><p>Return a split image with (I,Q,U) planes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dataI</strong> – The I plane.</p></li>
+<li><p><strong>dataQ</strong> – The Q plane.</p></li>
+<li><p><strong>dataU</strong> – The U plane.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The split image with (I,Q,U) planes corresponding to the data parameters.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="horno.image.makesplit">
+<span class="sig-prename descclassname"><span class="pre">horno.image.</span></span><span class="sig-name descname"><span class="pre">makesplit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.image.makesplit" title="Link to this definition">¶</a></dt>
+<dd><p>Return a spit image with (I,Q,U) planes.</p>
+<p>Unsplit Polarsens images contain superpixels with polarizing filters at 0, 45, 90, and 135 degrees. A split image has (I,Q,U) planes calculated from these.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – An unsplit image.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The corresponding split image.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="horno.image.mean">
+<span class="sig-prename descclassname"><span class="pre">horno.image.</span></span><span class="sig-name descname"><span class="pre">mean</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">axis</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.image.mean" title="Link to this definition">¶</a></dt>
+<dd><p>Return the mean of the given data.</p>
+<p>This behaves exactly as:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">np</span><span class="o">.</span><span class="n">nanmean</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="n">axis</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>except that it ignores warnings (typically about all NaNs).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>data</strong> – The data of which to calculate the statistics.</p></li>
+<li><p><strong>axis</strong> – The axis along with to calculated the mean. Defaults to None.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The mean of the data.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="horno.image.median">
+<span class="sig-prename descclassname"><span class="pre">horno.image.</span></span><span class="sig-name descname"><span class="pre">median</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">axis</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.image.median" title="Link to this definition">¶</a></dt>
+<dd><p>Return the median of the given data.</p>
+<p>This behaves exactly as:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">np</span><span class="o">.</span><span class="n">nanmedian</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="n">axis</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>except that it ignores warnings (typically about all NaNs).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>data</strong> – The data of which to calculate the statistics.</p></li>
+<li><p><strong>axis</strong> – The axis along with to calculated the median. Defaults to None.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The median of the data.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="horno.image.medianfilter">
+<span class="sig-prename descclassname"><span class="pre">horno.image.</span></span><span class="sig-name descname"><span class="pre">medianfilter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.image.medianfilter" title="Link to this definition">¶</a></dt>
+<dd><p>Return a median-filtered copy of the given data.</p>
+<p>This behaves exactly as:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">scipy</span><span class="o">.</span><span class="n">ndimage</span><span class="o">.</span><span class="n">median_filter</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">size</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Each value in each pixel of the returned array is the median in a neightborhood centered on the corresponding pixel in the input array whose size is given by the size parameter. NaNs in the input array are not ignored, so the presence of a NaN in the neighborhood will cause the value of the output pixel to be NaN.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>data</strong> – The data to be filtered.</p></li>
+<li><p><strong>size</strong> – The size of the fitlering kernel.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A median-filtered copy of the data.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="horno.image.show">
+<span class="sig-prename descclassname"><span class="pre">horno.image.</span></span><span class="sig-name descname"><span class="pre">show</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zmin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zrange</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zscale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">contrast</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.25</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">small</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">aperturexy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">apertureradius</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">aperturecolor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'red'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">aperturealpha</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">secondaperturexy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">secondapertureradius</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">secondaperturecolor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'blue'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">secondaperturealpha</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cmap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'viridis'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">invertcmap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">colorbar</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.image.show" title="Link to this definition">¶</a></dt>
+<dd><p>Display an image as a graphic and optionally write the graphic to a file.</p>
+<p>The z interval (the values corresponding to the extremes of the color map) is calculated as follows. If both zmin and zmax are not None, use their values for the z interval. Otherwise, if zrange is not False, use use the full range of the data. Otherwise, if zscale is not False, use the zcale algorithm. Otherwise, raise an error.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>data</strong> – A 2-d image.</p></li>
+<li><p><strong>zmin</strong> – The minimum value of the z interval. Defaults to None.</p></li>
+<li><p><strong>zmax</strong> – The maximum value of the z interval. Defaults to None.</p></li>
+<li><p><strong>zrange</strong> – If True, the z interval corresponds to the full range of the data. Defaults to False.</p></li>
+<li><p><strong>zscale</strong> – If True, the z interval is calculated ysing the zscale algoritm. Defaults to False.</p></li>
+<li><p><strong>contrast</strong> – The contrast parameter for the zscale algorith. Defaults to 0.25.</p></li>
+<li><p><strong>small</strong> – If True, display the image as small. Defaults to False.</p></li>
+<li><p><strong>aperturexy</strong> – A list of positions of primary apertures that should be marked on the graphic. The positions are specified as (x,y) pairs. Defaults to None.</p></li>
+<li><p><strong>apertureradius</strong> – A list of radii for the primary apertures. Defaults to [].</p></li>
+<li><p><strong>aperturecolor</strong> – The color in which the primary apertures should be marked. Defaults to “red”.</p></li>
+<li><p><strong>aperturealpha</strong> – The opacity with which the primary apertures should be marked. Defaults to 1.0.</p></li>
+<li><p><strong>secondaperturexy</strong> – A list of positions of secondary apertures that should be marked on the graphic. The positions are specified as (x,y) pairs. Defaults to None.</p></li>
+<li><p><strong>secondapertureradius</strong> – A list of radii for the secondary apertures. Defaults to [].</p></li>
+<li><p><strong>secondaperturecolor</strong> – The color in which the secondary apertures should be marked. Defaults to “blue”.</p></li>
+<li><p><strong>secondaperturealpha</strong> – The opacity with which the secondary apertures should be marked. Defaults to 1.0.</p></li>
+<li><p><strong>cmap</strong> – The color map, from the list of allowed matplotlib color maps. Defaults to “viridis”.</p></li>
+<li><p><strong>invertcmap</strong> – If True, then invert the color map. Defaults to False</p></li>
+<li><p><strong>colorbar</strong> – If True, then draw a color bar. Defaults to True.</p></li>
+<li><p><strong>path</strong> – If not None, then also write the graphic to the named file. Defaults to None.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="horno.image.sigmaclippedstats">
+<span class="sig-prename descclassname"><span class="pre">horno.image.</span></span><span class="sig-name descname"><span class="pre">sigmaclippedstats</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">axis</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.image.sigmaclippedstats" title="Link to this definition">¶</a></dt>
+<dd><p>Return sigma-clipped statistics of the given data.</p>
+<p>This behaves exactly as:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">astropy</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">sigma_clipped_stats</span><span class="p">(</span>
+    <span class="n">data</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="n">sigma</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="n">axis</span><span class="p">,</span> <span class="n">cenfunc</span><span class="o">=</span><span class="s2">&quot;median&quot;</span><span class="p">,</span> <span class="n">stdfunc</span><span class="o">=</span><span class="s2">&quot;mad_std&quot;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>except that it converts all ndarrays to float32 before returning them and ignores warnings (typically about NaNs).</p>
+<p>Furthermore, for the common case of clipping a stack of 2D arrays, it does
+so row by row, which is much more efficient in terms of memory use.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>data</strong> – The data of which to calculate the statistics.</p></li>
+<li><p><strong>sigma</strong> – The number of standard deviations for the upper and lower
+clipping limits. Defaults to 3.0</p></li>
+<li><p><strong>axis</strong> – The axis along with to calculate the statistics. Defaults to None.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The mean, median, and standard deviation of the data after clipping.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="horno.image.uniformfilter">
+<span class="sig-prename descclassname"><span class="pre">horno.image.</span></span><span class="sig-name descname"><span class="pre">uniformfilter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.image.uniformfilter" title="Link to this definition">¶</a></dt>
+<dd><p>Return a uniform-filtered copy of the given data.</p>
+<p>This behaves exactly as:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">scipy</span><span class="o">.</span><span class="n">ndimage</span><span class="o">.</span><span class="n">median_filter</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">size</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Each value in each pixel of the returned array is the mean in a neightborhood centered on the corresponding pixel in the input array whose size is given by the size parameter. NaNs in the input array are not ignored, so the presence of a NaN in the neighborhood will cause the value of the output pixel to be NaN.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>data</strong> – The data to be filtered.</p></li>
+<li><p><strong>size</strong> – The size of the fitlering kernel.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A uniform-filtered copy of the data.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../index.html">Horno</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navigation</h3>
+<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">API</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="horno.analyze.html">horno.analyze</a></li>
+<li class="toctree-l2"><a class="reference internal" href="horno.bake.html">horno.bake</a></li>
+<li class="toctree-l2"><a class="reference internal" href="horno.coadd.html">horno.coadd</a></li>
+<li class="toctree-l2"><a class="reference internal" href="horno.fits.html">horno.fits</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">horno.image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="horno.instrument.html">horno.instrument</a></li>
+<li class="toctree-l2"><a class="reference internal" href="horno.log.html">horno.log</a></li>
+<li class="toctree-l2"><a class="reference internal" href="horno.path.html">horno.path</a></li>
+</ul>
+</li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../index.html">Documentation overview</a><ul>
+  <li><a href="index.html">API</a><ul>
+      <li>Previous: <a href="horno.fits.html" title="previous chapter">horno.fits</a></li>
+      <li>Next: <a href="horno.instrument.html" title="next chapter">horno.instrument</a></li>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2026, Alan M. Watson and Noémie Globus.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="../_sources/api/horno.image.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

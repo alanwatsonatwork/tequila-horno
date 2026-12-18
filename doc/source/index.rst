@@ -6,12 +6,11 @@
 Horno documentation
 ===================
 
-Add your content using ``reStructuredText`` syntax. See the
-`reStructuredText <https://www.sphinx-doc.org/en/master/usage/restructuredtext/index.html>`_
-documentation for details.
+Horno is a Python package for the reduction and analysis of astronomical polarimetry taken with Sony Polarsens™ sensors.
 
 
 .. toctree::
    :maxdepth: 2
    :caption: Contents:
 
+   api/index.rst
