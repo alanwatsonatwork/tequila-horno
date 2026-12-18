@@ -1,4 +1,6 @@
+import errno
 import math
+import os
 import os.path
 import warnings
 
@@ -101,7 +103,9 @@ def readdark(
     logger = horno.log.getlogger(logger)
     path = _darkpath(exposuretime, detectortemperature, readmode, tag)
     if not os.path.exists(path):
-        raise RuntimeError("%s not found." % path)
+        if verbose or not silent:
+            logger(name, "%s does not exist." % (path))
+        raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), path)
     if verbose or not silent:
         logger(name, "reading %s." % (path))
     data = horno.fits.readproductdata(
@@ -121,7 +125,9 @@ def readflat(
     logger = horno.log.getlogger(logger)
     path = _flatpath(tag)
     if not os.path.exists(path):
-        raise RuntimeError("%s not found." % path)
+        if verbose or not silent:
+            logger(name, "%s does not exist." % (path))
+        raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), path)
     if verbose or not silent:
         logger(name, "reading %s." % (path))
     data = horno.fits.readproductdata(
@@ -435,7 +441,8 @@ def makedark(
 
     mean, sigma = horno.image.clippedmeanandsigma(datamean, sigma=5)
     if verbose or not silent:
-        logger(name, "dark is %.2f ± %.2f DN." % (mean, sigma))
+        logger(name, "mean in dark is %.2f DN." % (mean))
+        logger(name, "spatial standard deviation in dark is %.2f DN." % (sigma))
 
     sigma = horno.image.clippedmean(datasigma, sigma=5) / math.sqrt(len(datalist))
     if verbose or not silent:
