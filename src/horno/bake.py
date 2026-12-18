@@ -7,6 +7,7 @@ import numpy as np
 import horno.fits
 import horno.image
 import horno.instrument
+import horno.split
 import horno.path
 import horno.log
 
@@ -39,7 +40,12 @@ def _darkpath(exposuretime, detectortemperature, readmode, tag):
         tagtext = ""
     else:
         tagtext = "-%s" % tag
-    return "dark-%d@%+d@%s%s.fits" % (exposuretime, detectortemperature, readmode, tagtext)
+    return "dark-%d@%+d@%s%s.fits" % (
+        exposuretime,
+        detectortemperature,
+        readmode,
+        tagtext,
+    )
 
 
 def _flatpath(tag):
@@ -310,7 +316,7 @@ def bake(
 
         if dosplit:
             if verbose:
-                logger(name, "splitting into Q, U, and I.")
+                logger(name, "splitting.")
             data = horno.instrument.dosplit(header, data)
 
         if dorotate:
@@ -580,8 +586,14 @@ def makeflat(
 
     if verbose or not silent:
         logger(name, "averaging %d flats with rejection." % (len(datalist)))
-        for fitsbasename, median, q, u, p in zip(fitsbasenamelist, medianlist, qlist, ulist, plist):
-            logger(name, "%s: median = %.2f DN, q = %+.3f, u = %+.3f, and p = %.3f." % (fitsbasename, median, q, u, p))
+        for fitsbasename, median, q, u, p in zip(
+            fitsbasenamelist, medianlist, qlist, ulist, plist
+        ):
+            logger(
+                name,
+                "%s: median = %.2f DN, q = %+.3f, u = %+.3f, and p = %.3f."
+                % (fitsbasename, median, q, u, p),
+            )
 
     flatdata, flatsigma = horno.image.clippedmeanandsigma(datalist, sigma=3, axis=0)
 

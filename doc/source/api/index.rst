@@ -12,3 +12,4 @@ API
    horno.instrument.rst
    horno.log.rst
    horno.path.rst
+   horno.split.rst

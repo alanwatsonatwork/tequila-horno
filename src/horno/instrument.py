@@ -1,6 +1,7 @@
 from datetime import datetime
 
 import horno.image
+import horno.split
 
 import math
 import numpy as np
@@ -60,10 +61,10 @@ def dorotate(header, data):
     data = np.rot90(data, -round(deltaeta // 90), axes=(1, 2))
 
     if deltaeta % 180 != 0:
-        data = horno.image.makedataIQU(
-            horno.image.dataI(data),
-            -horno.image.dataQ(data),
-            -horno.image.dataU(data),
+        data = horno.split.makedataIQU(
+            horno.split.dataI(data),
+            -horno.split.dataQ(data),
+            -horno.split.dataU(data),
         )
 
     # The astroalign package requires contingious arrays.
@@ -84,7 +85,7 @@ def dosplit(header, data):
     Q = data00 - data11
     U = data01 - data10
 
-    return horno.image.makedataIQU(I, Q, U)
+    return horno.split.makedataIQU(I, Q, U)
 
 
 def flatmax(header):
