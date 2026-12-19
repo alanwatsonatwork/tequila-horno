@@ -3,6 +3,7 @@ import astropy.io.fits
 import os
 from datetime import datetime
 
+import horno.path
 import horno.log
 
 
@@ -31,10 +32,10 @@ def readraw(
     if verbose:
         logger(
             name,
-            "reading header and data from FITS file %s." % (os.path.basename(fitspath)),
+            "reading header and data from FITS file %s." % (fitspath),
         )
-    hdu = astropy.io.fits.open(fitspath)
-    ihdu = _ihdu(fitspath)
+    hdu = astropy.io.fits.open(horno.path.getrawfitspath(fitspath))
+    ihdu = _ihdu(horno.path.getrawfitspath(fitspath))
     header = hdu[ihdu].header
     data = np.array(hdu[ihdu].data, dtype=np.float32)
     hdu.close()
@@ -50,11 +51,9 @@ def readrawheader(
 ):
     logger = horno.log.getlogger(logger)
     if verbose:
-        logger(
-            name, "reading header from raw FITS file %s." % (os.path.basename(fitspath))
-        )
-    hdu = astropy.io.fits.open(fitspath)
-    ihdu = _ihdu(fitspath)
+        logger(name, "reading header from raw FITS file %s." % (fitspath))
+    hdu = astropy.io.fits.open(horno.path.getrawfitspath(fitspath))
+    ihdu = _ihdu(horno.path.getrawfitspath(fitspath))
     header = hdu[ihdu].header
     hdu.close()
     return header
@@ -69,9 +68,9 @@ def readrawdata(
 ):
     logger = horno.log.getlogger(logger)
     if verbose:
-        logger(name, "reading data from raw file %s." % (os.path.basename(fitspath)))
-    hdu = astropy.io.fits.open(fitspath)
-    ihdu = _ihdu(fitspath)
+        logger(name, "reading data from raw file %s." % (fitspath))
+    hdu = astropy.io.fits.open(horno.path.getrawfitspath(fitspath))
+    ihdu = _ihdu(horno.path.getrawfitspath(fitspath))
     data = np.array(hdu[ihdu].data, dtype=np.float32)
     hdu.close()
     return data
@@ -174,5 +173,6 @@ def writeproduct(
         header.append(("EXPTIME", exposuretime))
     if gain is not None:
         header.append(("GAIN", gain))
+    os.makedirs(os.path.dirname(fitspath), exist_ok=True)
     astropy.io.fits.writeto(fitspath, data, header, overwrite=True)
     return

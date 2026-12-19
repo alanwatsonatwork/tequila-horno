@@ -35,7 +35,7 @@ def alignobjects(
             logger(name, "using first image as reference.")
         referencedata = datalist[0]
 
-    referencedataI = horno.image.dataI(referencedata)
+    referencedataI = horno.split.dataI(referencedata)
 
     aligneddatalist = []
 
@@ -46,7 +46,7 @@ def alignobjects(
         if not silent or verbose:
             logger(name, "aligning object %s." % fitsname)
 
-        dataI = horno.image.dataI(data)
+        dataI = horno.split.dataI(data)
 
         try:
             T, (sourcexy, targetxy) = astroalign.find_transform(
@@ -98,7 +98,7 @@ def alignobjects(
             targetxy = np.array(targetxy) + np.array([marginx, marginy])
 
             horno.image.show(
-                horno.image.dataI(aligneddata),
+                horno.split.dataI(aligneddata),
                 aperturexy=sourcexy,
                 apertureradius=20,
                 aperturecolor="cyan",
@@ -131,9 +131,9 @@ def coaddobjects(
 
     coaddeddata = horno.image.mean(aligneddatalist, axis=0)
     if show:
-        horno.image.show(horno.image.dataI(coaddeddata))
-        horno.image.show(horno.image.dataQ(coaddeddata))
-        horno.image.show(horno.image.dataU(coaddeddata))
+        horno.image.show(horno.split.dataI(coaddeddata))
+        horno.image.show(horno.split.dataQ(coaddeddata))
+        horno.image.show(horno.split.dataU(coaddeddata))
 
     if not silent or verbose:
         logger(name, "finished.")

@@ -14,6 +14,7 @@
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="horno.split" href="horno.split.html" />
     <link rel="prev" title="horno.log" href="horno.log.html" />
    
   <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
@@ -35,35 +36,157 @@
   <section id="module-horno.path">
 <span id="horno-path"></span><h1>horno.path<a class="headerlink" href="#module-horno.path" title="Link to this heading">¶</a></h1>
 <dl class="py function">
+<dt class="sig sig-object py" id="horno.path.getdarkfitspath">
+<span class="sig-prename descclassname"><span class="pre">horno.path.</span></span><span class="sig-name descname"><span class="pre">getdarkfitspath</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">relativepath</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.path.getdarkfitspath" title="Link to this definition">¶</a></dt>
+<dd><p>Return the full path of a baked dark FITS file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>relativepath</strong> – The relative path of the bake dark FITS file.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The directory set by <a class="reference internal" href="#horno.path.setdarkfitsdirectory" title="horno.path.setdarkfitsdirectory"><code class="xref py py-func docutils literal notranslate"><span class="pre">horno.path.setdarkfitsdirectory()</span></code></a> joined to the relative path argument.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="horno.path.getflatfitspath">
+<span class="sig-prename descclassname"><span class="pre">horno.path.</span></span><span class="sig-name descname"><span class="pre">getflatfitspath</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">relativepath</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.path.getflatfitspath" title="Link to this definition">¶</a></dt>
+<dd><p>Return the full path of a baked flat FITS file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>relativepath</strong> – The relative path of the baked flat FITS file.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The directory set by <a class="reference internal" href="#horno.path.setflatfitsdirectory" title="horno.path.setflatfitsdirectory"><code class="xref py py-func docutils literal notranslate"><span class="pre">horno.path.setflatfitsdirectory()</span></code></a> joined to the relative path argument.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="horno.path.getrawfitspath">
+<span class="sig-prename descclassname"><span class="pre">horno.path.</span></span><span class="sig-name descname"><span class="pre">getrawfitspath</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">relativepath</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.path.getrawfitspath" title="Link to this definition">¶</a></dt>
+<dd><p>Return the full path of a raw FITS file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>relativepath</strong> – The relative path of the raw FITS file.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The directory set by <a class="reference internal" href="#horno.path.setrawfitsdirectory" title="horno.path.setrawfitsdirectory"><code class="xref py py-func docutils literal notranslate"><span class="pre">horno.path.setrawfitsdirectory()</span></code></a> joined to the relative path argument.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="horno.path.getrawfitspaths">
-<span class="sig-prename descclassname"><span class="pre">horno.path.</span></span><span class="sig-name descname"><span class="pre">getrawfitspaths</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fitspaths</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exposuretime</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">detectortemperature</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxdetectortemperature</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mindetectortemperature</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">readmode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fitspathsslice</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">silent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.path.getrawfitspaths" title="Link to this definition">¶</a></dt>
-<dd><p>Return an expanded and filtered list of FITS paths.</p>
-<p>The <code class="docutils literal notranslate"><span class="pre">fitspaths</span></code> argument will be expanded by <code class="xref py py-func docutils literal notranslate"><span class="pre">glob.glob()</span></code>. This
-expansion must give a list of names of FITS files or compressed FITS files.
-If <code class="docutils literal notranslate"><span class="pre">exposuretime</span></code> is not <code class="docutils literal notranslate"><span class="pre">None</span></code>, then files which do not have that
-exposure time are eliminated from the list. Finally, if <code class="docutils literal notranslate"><span class="pre">fitspathsslice</span></code>
-is not <code class="docutils literal notranslate"><span class="pre">None</span></code>, then this list is sliced.</p>
+<span class="sig-prename descclassname"><span class="pre">horno.path.</span></span><span class="sig-name descname"><span class="pre">getrawfitspaths</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">relativepaths</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exposuretime</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">detectortemperature</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxdetectortemperature</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mindetectortemperature</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">readmode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fitspathsslice</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'getrawfitspaths'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">silent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.path.getrawfitspaths" title="Link to this definition">¶</a></dt>
+<dd><p>Return an expanded and filtered list of raw FITS paths.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">relativefitspaths</span></code> argument will be expanded by <code class="xref py py-func docutils literal notranslate"><span class="pre">glob.glob()</span></code>
+relative to the directory set by <a class="reference internal" href="#horno.path.setrawfitsdirectory" title="horno.path.setrawfitsdirectory"><code class="xref py py-func docutils literal notranslate"><span class="pre">horno.path.setrawfitsdirectory()</span></code></a>.
+This expansion must give a list of names of FITS files or compressed FITS
+files.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">exposuretime</span></code> is not <code class="docutils literal notranslate"><span class="pre">None</span></code>, then files which do not have that
+exposure time are eliminated from the list.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">readmode</span></code> is not <code class="docutils literal notranslate"><span class="pre">None</span></code>, then files which do not have that readmode
+are eliminated from the list.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">detectortemperature</span></code> is not <code class="docutils literal notranslate"><span class="pre">None</span></code>, then files for which the rounded detector temperature is not equal to the value are eliminated from the list.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">maxdetectortemperature</span></code> is not <code class="docutils literal notranslate"><span class="pre">None</span></code>, then files for which the  detector temperature is greater than the value are eliminated from the list.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">mindetectortemperature</span></code> is not <code class="docutils literal notranslate"><span class="pre">None</span></code>, then files for which the  detector temperature is less than the value are eliminated from the list.</p>
+<p>Finally, if <code class="docutils literal notranslate"><span class="pre">fitspathsslice</span></code> is not <code class="docutils literal notranslate"><span class="pre">None</span></code>, then this list is sliced.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>fitspaths</strong> – A pattern to be expanded by <code class="xref py py-func docutils literal notranslate"><span class="pre">glob.glob()</span></code>. The
+<li><p><strong>relativefitspaths</strong> – A pattern to be expanded by <code class="xref py py-func docutils literal notranslate"><span class="pre">glob.glob()</span></code>. The
 expansion must give a list of names of FITS files or compressed FITS
 files.</p></li>
-<li><p><strong>exposuretime</strong> – An exposure time as a number or <code class="docutils literal notranslate"><span class="pre">None</span></code>. If it is not
-<code class="docutils literal notranslate"><span class="pre">None</span></code>, then files which do not have that exposure time are eliminated
-from the expanded list.</p></li>
-<li><p><strong>readmode</strong> – A read mode as a string or <code class="docutils literal notranslate"><span class="pre">None</span></code>. If it is not
-<code class="docutils literal notranslate"><span class="pre">None</span></code>, then files which do not have that read mode are eliminated
-from the expanded list.</p></li>
+<li><p><strong>exposuretime</strong> – An number or <code class="docutils literal notranslate"><span class="pre">None</span></code>. If it is not <code class="docutils literal notranslate"><span class="pre">None</span></code>, then
+files whose exposure time is not equal to the value are eliminated from
+the expanded list.</p></li>
+<li><p><strong>detectortemperature</strong> – A number or <code class="docutils literal notranslate"><span class="pre">None</span></code>. If it is not <code class="docutils literal notranslate"><span class="pre">None</span></code>,
+then files whose rounded detector temperature is not equal to the value
+are eliminated from the expanded list.</p></li>
+<li><p><strong>maxdetectortemperature</strong> – A number or <code class="docutils literal notranslate"><span class="pre">None</span></code>. If it is not <code class="docutils literal notranslate"><span class="pre">None</span></code>,
+then files whose detector temperature is greater than the value are
+eliminated from the expanded list.</p></li>
+<li><p><strong>mindetectortemperature</strong> – A number or <code class="docutils literal notranslate"><span class="pre">None</span></code>. If it is not <code class="docutils literal notranslate"><span class="pre">None</span></code>,
+then files whose detector temperature is less than the value are
+eliminated from the expanded list.</p></li>
+<li><p><strong>readmode</strong> – A read mode as a string or <code class="docutils literal notranslate"><span class="pre">None</span></code>. If it is not <code class="docutils literal notranslate"><span class="pre">None</span></code>,
+then files whose read mode is not equal to the value are eliminated from
+the expanded list.</p></li>
 <li><p><strong>fitspathsslice</strong> – A slice, either of the string <code class="docutils literal notranslate"><span class="pre">&quot;firsthalf&quot;</span></code> or
 <code class="docutils literal notranslate"><span class="pre">&quot;secondhalf&quot;</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code>. If it is not <code class="docutils literal notranslate"><span class="pre">None</span></code>, then the expanded
 and filtered list is sliced before being returned. The special values
 <code class="docutils literal notranslate"><span class="pre">&quot;firsthalf&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;secondhalf&quot;</span></code> refer, as might be expected, to
 slices containing the first half and second half of the file names.</p></li>
+<li><p><strong>name</strong> – Standard logger parameter. Defaults to “getrawfitspaths”.</p></li>
+<li><p><strong>logger</strong> – Standard logger parameter. Defaults to None.</p></li>
+<li><p><strong>silent</strong> – Standard logger parameter. Defaults to False.</p></li>
+<li><p><strong>verbose</strong> – Standard logger parameter. Defaults to False.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>An expanded, filtered, and sliced list of FITS file name.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="horno.path.setdarkfitsdirectory">
+<span class="sig-prename descclassname"><span class="pre">horno.path.</span></span><span class="sig-name descname"><span class="pre">setdarkfitsdirectory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">directory</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'setdarkfitsdirectory'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">silent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.path.setdarkfitsdirectory" title="Link to this definition">¶</a></dt>
+<dd><p>Set the directory for baked dark FITS files.</p>
+<p>Baked dark FITS files will be searched for, read, and written relative to
+the directory argument. Initially, they are searched for, read, and written
+relative to “.”.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>directory</strong> – The directory relative to which baked dark FITS files will be
+searched for, read, and written.</p></li>
+<li><p><strong>name</strong> – Standard logger parameter. Defaults to “setdarkfitsdirectory”.</p></li>
+<li><p><strong>logger</strong> – Standard logger parameter. Defaults to None.</p></li>
+<li><p><strong>silent</strong> – Standard logger parameter. Defaults to False.</p></li>
+<li><p><strong>verbose</strong> – Standard logger parameter. Defaults to False.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="horno.path.setflatfitsdirectory">
+<span class="sig-prename descclassname"><span class="pre">horno.path.</span></span><span class="sig-name descname"><span class="pre">setflatfitsdirectory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">directory</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'setflatfitsdirectory'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">silent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.path.setflatfitsdirectory" title="Link to this definition">¶</a></dt>
+<dd><p>Set the directory for baked flat FITS files.</p>
+<p>Baked flat FITS files will be searched for, read, and written relative to
+the directory argument. Initially, they are searched for, read, and written
+relative to “.”.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>directory</strong> – The directory relative to which baked flat FITS files will
+be searched for, read, and written.</p></li>
+<li><p><strong>name</strong> – Standard logger parameter. Defaults to “setdarkfitsdirectory”.</p></li>
+<li><p><strong>logger</strong> – Standard logger parameter. Defaults to None.</p></li>
+<li><p><strong>silent</strong> – Standard logger parameter. Defaults to False.</p></li>
+<li><p><strong>verbose</strong> – Standard logger parameter. Defaults to False.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="horno.path.setrawfitsdirectory">
+<span class="sig-prename descclassname"><span class="pre">horno.path.</span></span><span class="sig-name descname"><span class="pre">setrawfitsdirectory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">directory</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'setrawfitsdirectory'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">silent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.path.setrawfitsdirectory" title="Link to this definition">¶</a></dt>
+<dd><p>Set the directory for raw FITS file.</p>
+<p>Raw FITS files will be searched for and read relative to the directory argument. Initially, they are searched for and read relative to “.”.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>directory</strong> – The directory relative to which raw FITS files will be read.</p></li>
+<li><p><strong>name</strong> – Standard logger parameter. Defaults to “setrawfitsdirectory”.</p></li>
+<li><p><strong>logger</strong> – Standard logger parameter. Defaults to None.</p></li>
+<li><p><strong>silent</strong> – Standard logger parameter. Defaults to False.</p></li>
+<li><p><strong>verbose</strong> – Standard logger parameter. Defaults to False.</p></li>
+</ul>
 </dd>
 </dl>
 </dd></dl>
@@ -107,6 +230,7 @@ slices containing the first half and second half of the file names.</p></li>
 <li class="toctree-l2"><a class="reference internal" href="horno.instrument.html">horno.instrument</a></li>
 <li class="toctree-l2"><a class="reference internal" href="horno.log.html">horno.log</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">horno.path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="horno.split.html">horno.split</a></li>
 </ul>
 </li>
 </ul>
@@ -117,6 +241,7 @@ slices containing the first half and second half of the file names.</p></li>
   <li><a href="../index.html">Documentation overview</a><ul>
   <li><a href="index.html">API</a><ul>
       <li>Previous: <a href="horno.log.html" title="previous chapter">horno.log</a></li>
+      <li>Next: <a href="horno.split.html" title="next chapter">horno.split</a></li>
   </ul></li>
   </ul></li>
 </ul>

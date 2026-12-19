@@ -42,11 +42,14 @@ def _darkpath(exposuretime, detectortemperature, readmode, tag):
         tagtext = ""
     else:
         tagtext = "-%s" % tag
-    return "dark-%d@%+d@%s%s.fits" % (
-        exposuretime,
-        detectortemperature,
-        readmode,
-        tagtext,
+    return horno.path.getdarkfitspath(
+        "dark-%d@%+d@%s%s.fits"
+        % (
+            exposuretime,
+            detectortemperature,
+            readmode,
+            tagtext,
+        )
     )
 
 
@@ -55,7 +58,7 @@ def _flatpath(tag):
         tagtext = ""
     else:
         tagtext = "-%s" % tag
-    return "flat%s.fits" % (tagtext)
+    return horno.path.getflatfitspath("flat%s.fits" % (tagtext))
 
 
 def _setdarkdata(exposuretime, detectortemperature, readmode, data):
@@ -101,15 +104,35 @@ def readdark(
     verbose=False,
 ):
     logger = horno.log.getlogger(logger)
+
+    if tag is None:
+        tagtext = ""
+    else:
+        tagtext = ' (with tag "%s")' % tag
+
     path = _darkpath(exposuretime, detectortemperature, readmode, tag)
     if not os.path.exists(path):
         if verbose or not silent:
-            logger(name, "%s does not exist." % (path))
+            logger(
+                name,
+                "unable to read %.0f second dark for %+.0f C and readmode %s%s."
+                % (exposuretime, detectortemperature, readmode, tagtext),
+            )
         raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), path)
     if verbose or not silent:
-        logger(name, "reading %s." % (path))
+        logger(
+            name,
+            "reading %.0f second dark for %+.0f C and readmode %s%s."
+            % (exposuretime, detectortemperature, readmode, tagtext),
+        )
+    if verbose:
+        logger(name, "reading %s." % (os.path.basename(path)))
     data = horno.fits.readproductdata(
-        path, name=name, logger=logger, silent=silent, verbose=verbose
+        path,
+        name=name,
+        logger=logger,
+        silent=silent,
+        verbose=verbose,
     )
     _setdarkdata(exposuretime, detectortemperature, readmode, data)
     return data
@@ -123,15 +146,27 @@ def readflat(
     verbose=False,
 ):
     logger = horno.log.getlogger(logger)
+
+    if tag is None:
+        tagtext = ""
+    else:
+        tagtext = ' (with tag "%s")' % tag
+
     path = _flatpath(tag)
     if not os.path.exists(path):
         if verbose or not silent:
-            logger(name, "%s does not exist." % (path))
+            logger(name, "unable to read flat%s." % (tagtext))
         raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), path)
     if verbose or not silent:
-        logger(name, "reading %s." % (path))
+        logger(name, "reading flat%s." % (tagtext))
+    if verbose:
+        logger(name, "reading %s." % (os.path.basename(path)))
     data = horno.fits.readproductdata(
-        path, name=name, logger=logger, silent=silent, verbose=verbose
+        path,
+        name=name,
+        logger=logger,
+        silent=silent,
+        verbose=verbose,
     )
     _setflatdata(data)
     return data
@@ -151,9 +186,14 @@ def writedark(
     path = _darkpath(exposuretime, detectortemperature, readmode, tag)
     data = _getdarkdata(exposuretime, detectortemperature, readmode)
     if verbose or not silent:
-        logger(name, "writing %s." % (path))
+        logger(name, "writing %s." % (os.path.basename(path)))
     horno.fits.writeproduct(
-        path, data, name=name, logger=logger, silent=silent, verbose=verbose
+        path,
+        data,
+        name=name,
+        logger=logger,
+        silent=silent,
+        verbose=verbose,
     )
     return
 
@@ -169,9 +209,14 @@ def writeflat(
     path = _flatpath(tag)
     data = _getflatdata()
     if verbose or not silent:
-        logger(name, "writing %s." % (path))
+        logger(name, "writing %s." % (os.path.basename(path)))
     horno.fits.writeproduct(
-        path, data, name=name, logger=logger, silent=silent, verbose=verbose
+        path,
+        data,
+        name=name,
+        logger=logger,
+        silent=silent,
+        verbose=verbose,
     )
     return
 
@@ -352,11 +397,16 @@ def makedark(
 
     logger = horno.log.getlogger(logger)
 
+    if tag is None:
+        tagtext = ""
+    else:
+        tagtext = ' (with tag "%s")' % tag
+
     if verbose or not silent:
         logger(
             name,
-            "making %.0f second dark for %+.0f C and readmode %s from %s."
-            % (exposuretime, detectortemperature, readmode, fitspaths),
+            "making %.0f second dark for %+.0f C and readmode %s%s from %s."
+            % (exposuretime, detectortemperature, readmode, tagtext, fitspaths),
         )
 
     fitspathlist = horno.path.getrawfitspaths(
@@ -482,12 +532,13 @@ def makeflat(
 
     logger = horno.log.getlogger(logger)
 
-    ############################################################################
+    if tag is None:
+        tagtext = ""
+    else:
+        tagtext = ' (with tag "%s")' % tag
 
     if verbose or not silent:
-        logger(name, "making flat %s." % fitspaths)
-
-    ############################################################################
+        logger(name, "making flat%s from %s." % (tagtext, fitspaths))
 
     logger(name, "making flat without mask.")
 
@@ -598,7 +649,7 @@ def makeflat(
         ):
             logger(
                 name,
-                "%s: median = %.2f DN, q = %+.3f, u = %+.3f, and p = %.3f."
+                "%s: median = %4.0f DN, q = %+.3f, u = %+.3f, and p = %.3f."
                 % (fitsbasename, median, q, u, p),
             )
 
@@ -706,7 +757,7 @@ def makeobjects(
     ############################################################################
 
     if verbose:
-        logger(name, "making objects %s." % fitspaths)
+        logger(name, "making objects from %s." % fitspaths)
 
     ############################################################################
 
@@ -722,7 +773,7 @@ def makeobjects(
     datalist = []
     for fitspath in fitspathlist:
         if not silent:
-            logger(name, "making object %s." % os.path.basename(fitspath))
+            logger(name, "making object from %s." % os.path.basename(fitspath))
         header, data = bake(
             fitspath,
             name="makeobjects",
