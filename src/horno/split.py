@@ -28,9 +28,119 @@ import numpy as np
 # uncorrelated between planes.
 
 
-def makesplit(data):
+def makedata(I, Q, U, Ivariance, Qvariance, Uvariance):
     """
-    Return a spit image with (I,Q,U) planes.
+    Return a split image with (I,Q,U) planes.
+
+    :param I: The I plane.
+    :param Q: The Q plane.
+    :param U: The U plane.
+    :param Ivariance: The variance of the I plane.
+    :param Qvariance: The variance of the Q plane.
+    :param Uvariance: The variance of the U plane.
+    :return: The split image with (I,Q,U) planes and their variances corresponding to the parameters.
+    """
+
+    data = np.array([I, Q, U, Ivariance, Qvariance, Uvariance])
+
+    # The astroalign package requires contingious arrays.
+    data = np.ascontiguousarray(data)
+
+    return data
+
+
+def rotate(data, angle):
+    """
+    Rotate a split array by a multiple of 90 degrees.
+
+    Rotating a split array has two parts. First, a simple rotation of the array. Second, if the angle is an odd
+    multiple of 90 degrees, the sign of the Q and U planes is changed.
+
+    :param data: A split array.
+    :param angle: The rotation angle.
+    :return: The split array rotated by the angle.
+    """
+
+    assert angle % 90 == 0
+
+    data = np.rot90(data, angle // 90, axes=(1, 2))
+
+    if angle % 180 != 0:
+        data = makedata(
+            I(data),
+            -Q(data),
+            -U(data),
+            Ivariance(data),
+            Qvariance(data),
+            Uvariance(data),
+        )
+
+    return data
+
+
+def I(data):
+    """
+    Return the I plane of a split image.
+
+    :param data: A split image.
+    :return: The I plane of the given data image.
+    """
+    return data[0]
+
+
+def Q(data):
+    """
+    Return the Q plane of a split image.
+
+    :param data: A split image.
+    :return: The Q plane of the given data image.
+    """
+    return data[1]
+
+
+def U(data):
+    """
+    Return the U plane of a split image.
+
+    :param data: A split image.
+    :return: The U plane of the given data image.
+    """
+    return data[2]
+
+
+def Ivariance(data):
+    """
+    Return the I variance plane of a split image.
+
+    :param data: A split image.
+    :return: The I variance plane of the given data image.
+    """
+    return data[3]
+
+
+def Qvariance(data):
+    """
+    Return the Q variance plane of a split image.
+
+    :param data: A split image.
+    :return: The Q variance plane of the given data image.
+    """
+    return data[4]
+
+
+def Uvariance(data):
+    """
+    Return the U variance plane of a split image.
+
+    :param data: A split image.
+    :return: The U variance plane of the given data image.
+    """
+    return data[5]
+
+
+def split(data, datavariance):
+    """
+    Return a spit image with (I,Q,U) and the corresponding variance planes.
 
     :param data: An unsplit image.
     :return: The corresponding split image.
@@ -41,51 +151,20 @@ def makesplit(data):
     data10 = data[1::2, 0::2]
     data11 = data[1::2, 1::2]
 
+    datavariance00 = datavariance[0::2, 0::2]
+    datavariance01 = datavariance[0::2, 1::2]
+    datavariance10 = datavariance[1::2, 0::2]
+    datavariance11 = datavariance[1::2, 1::2]
+
     # Use the nominal order 0, 45, 90, and 135 degrees.
     I = 0.5 * (data00 + data01 + data11 + data10)
     Q = data00 - data11
     U = data01 - data10
 
-    return makedataIQU(I, Q, U)
+    Ivariance = (0.5**2) * (
+        datavariance00 + datavariance01 + datavariance10 + datavariance11
+    )
+    Qvariance = datavariance00 + datavariance11
+    Uvariance = datavariance01 + datavariance10
 
-
-def makedataIQU(dataI, dataQ, dataU):
-    """
-    Return a split image with (I,Q,U) planes.
-
-    :param dataI: The I plane.
-    :param dataQ: The Q plane.
-    :param dataU: The U plane.
-    :return: The split image with (I,Q,U) planes corresponding to the data parameters.
-    """
-    return np.array([dataI, dataQ, dataU])
-
-
-def dataI(data):
-    """
-    Return the I plane of a split image.
-
-    :param data: A split image.
-    :return: The I plane of the given data image.
-    """
-    return data[0]
-
-
-def dataQ(data):
-    """
-    Return the Q plane of a split image.
-
-    :param data: A split image.
-    :return: The Q plane of the given data image.
-    """
-    return data[1]
-
-
-def dataU(data):
-    """
-    Return the U plane of a split image.
-
-    :param data: A split image.
-    :return: The U plane of the given data image.
-    """
-    return data[2]
+    return makedata(I, Q, U, Ivariance, Qvariance, Uvariance)

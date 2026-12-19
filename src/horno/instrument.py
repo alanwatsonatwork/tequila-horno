@@ -19,6 +19,32 @@ def readmode(header):
     return header["READMODE"]
 
 
+_detectorgainandreadnoise = {
+    0: {"gain": 3.0, "readnoise": 2.85},
+    1: {"gain": 2.8, "readnoise": 2.64},
+    2: {"gain": 2.8, "readnoise": 2.67},
+    4: {"gain": 2.9, "readnoise": 2.73},
+    8: {"gain": 2.6, "readnoise": 2.44},
+    16: {"gain": 2.4, "readnoise": 2.30},
+    32: {"gain": 2.1, "readnoise": 1.97},
+    64: {"gain": 1.4, "readnoise": 1.29},
+    128: {"gain": 1.3, "readnoise": 0.63},
+    256: {"gain": 1.2, "readnoise": 0.14},
+}
+
+
+def _gainsetting(readmode):
+    return int(readmode.split("-")[1])
+
+
+def gain(header):
+    return _detectorgainandreadnoise[_gainsetting(readmode(header))]["gain"]
+
+
+def readnoise(header):
+    return _detectorgainandreadnoise[_gainsetting(readmode(header))]["readnoise"]
+
+
 def datamin(header):
     return 0
 
@@ -47,54 +73,13 @@ def trimyslice(header):
     return slice(0, 2998)
 
 
-def dorotate(header, data):
+def rotation(header):
 
     # The detector can be rotated on the sky by a multiple of 90 degrees. This
-    # rotation is given by SMTMRO in the header. We rotate to the equivalent of
-    # 0 degrees. This has two parts. First, a simple rotation of the images on
-    # the sky. Second, if we rotate by 90 or 270 degrees, then the 0 and 90
-    # degree polarizers are interchanged, the 45 and 135 degree polarizers
-    # are interchanged, and Q and U change sign.
+    # rotation is given by SMTMRO in the header.
 
-    deltaeta = header["SMTMRO"]
-
-    data = np.rot90(data, -round(deltaeta // 90), axes=(1, 2))
-
-    if deltaeta % 180 != 0:
-        data = horno.split.makedataIQU(
-            horno.split.dataI(data),
-            -horno.split.dataQ(data),
-            -horno.split.dataU(data),
-        )
-
-    # The astroalign package requires contingious arrays.
-    data = np.ascontiguousarray(data)
-
-    return data
-
-
-def dosplit(header, data):
-
-    data00 = data[0::2, 0::2]
-    data01 = data[0::2, 1::2]
-    data10 = data[1::2, 0::2]
-    data11 = data[1::2, 1::2]
-
-    # Use the nominal order 00 = 0, 01 = 45, 10 = 90, and 11 = 135 degrees.
-    I = 0.5 * (data00 + data01 + data11 + data10)
-    Q = data00 - data11
-    U = data01 - data10
-
-    return horno.split.makedataIQU(I, Q, U)
+    return -header["SMTMRO"]
 
 
 def flatmax(header):
     return 3000
-
-
-def gain(header):
-    return 2.6
-
-
-def readnoise(header):
-    return 2.7

@@ -368,12 +368,15 @@ def bake(
         if dosplit:
             if verbose:
                 logger(name, "splitting.")
-            data = horno.instrument.dosplit(header, data)
+        gain = horno.instrument.gain(header)
+        readnoise = horno.instrument.readnoise(header)
+        datavariance = (np.maximum(data * gain, 0) + readnoise**2) / (gain**2)
+        data = horno.split.split(data, datavariance)
 
         if dorotate:
             if verbose:
                 logger(name, "rotating to standard orientation.")
-            data = horno.instrument.dorotate(header, data)
+            data = horno.split.rotate(data, horno.instrument.rotation(header))
 
     return header, data
 

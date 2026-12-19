@@ -35,7 +35,7 @@ def alignobjects(
             logger(name, "using first image as reference.")
         referencedata = datalist[0]
 
-    referencedataI = horno.split.dataI(referencedata)
+    referenceI = horno.split.I(referencedata)
 
     aligneddatalist = []
 
@@ -46,16 +46,16 @@ def alignobjects(
         if not silent or verbose:
             logger(name, "aligning object %s." % fitsname)
 
-        dataI = horno.split.dataI(data)
+        I = horno.split.I(data)
 
         try:
             T, (sourcexy, targetxy) = astroalign.find_transform(
-                dataI, referencedataI, **findkwargs
+                I, referenceI, **findkwargs
             )
 
         except:
             if show:
-                horno.image.show(dataI)
+                horno.image.show(I)
             logger(name, "warning: unable to align %s." % fitsname)
             continue
 
@@ -129,13 +129,46 @@ def coaddobjects(
     if not silent or verbose:
         logger(name, "coadding %d objects." % len(aligneddatalist))
 
-    coaddeddata = horno.image.mean(aligneddatalist, axis=0)
+    alignedplanelist = [horno.split.I(data) for data in aligneddatalist]
+    coaddedI = horno.image.mean(alignedplanelist, axis=0)
+
+    alignedplanelist = [horno.split.Q(data) for data in aligneddatalist]
+    coaddedQ = horno.image.mean(alignedplanelist, axis=0)
+
+    alignedplanelist = [horno.split.U(data) for data in aligneddatalist]
+    coaddedU = horno.image.mean(alignedplanelist, axis=0)
+
+    alignedplanelist = [horno.split.Ivariance(data) for data in aligneddatalist]
+    coaddedIvariance = np.nansum(alignedplanelist, axis=0) / (
+        np.count_nonzero(~np.isnan(alignedplanelist), axis=0) ** 2
+    )
+
+    alignedplanelist = [horno.split.Qvariance(data) for data in aligneddatalist]
+    coaddedUvariance = np.nansum(alignedplanelist, axis=0) / (
+        np.count_nonzero(~np.isnan(alignedplanelist), axis=0) ** 2
+    )
+
+    alignedplanelist = [horno.split.Uvariance(data) for data in aligneddatalist]
+    coaddedQvariance = np.nansum(alignedplanelist, axis=0) / (
+        np.count_nonzero(~np.isnan(alignedplanelist), axis=0) ** 2
+    )
+
     if show:
-        horno.image.show(horno.split.dataI(coaddeddata))
-        horno.image.show(horno.split.dataQ(coaddeddata))
-        horno.image.show(horno.split.dataU(coaddeddata))
+        horno.image.show(coaddedI)
+        horno.image.show(coaddedQ)
+        horno.image.show(coaddedU)
+        horno.image.show(np.sqrt(coaddedIvariance))
+        horno.image.show(np.sqrt(coaddedQvariance))
+        horno.image.show(np.sqrt(coaddedUvariance))
 
     if not silent or verbose:
         logger(name, "finished.")
 
-    return coaddeddata
+    return horno.split.makedata(
+        coaddedI,
+        coaddedQ,
+        coaddedU,
+        coaddedIvariance,
+        coaddedQvariance,
+        coaddedUvariance,
+    )
