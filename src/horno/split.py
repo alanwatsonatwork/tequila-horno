@@ -37,6 +37,10 @@ import numpy as np
 # and 135 degrees.
 
 
+def issplitimage(x):
+    return isinstance(x, np.ndarray) and x.ndim == 3 and x.shape[0] == 8
+
+
 def makedata(
     meanA,
     meanB,
@@ -93,6 +97,7 @@ def rotate(data, angle):
     :return: The split image rotated by the angle.
     """
 
+    assert issplitimage(data)
     assert angle % 90 == 0
 
     data = np.rot90(data, angle // 90, axes=(1, 2))
@@ -119,6 +124,7 @@ def meanA(data):
     :param data: A split image.
     :return: The mean A plane of the given split image.
     """
+    assert issplitimage(data)
     return data[0]
 
 
@@ -129,6 +135,7 @@ def meanB(data):
     :param data: A split image.
     :return: The mean B plane of the given split image.
     """
+    assert issplitimage(data)
     return data[1]
 
 
@@ -139,6 +146,7 @@ def meanC(data):
     :param data: A split image.
     :return: The mean C plane of the given split image.
     """
+    assert issplitimage(data)
     return data[2]
 
 
@@ -149,6 +157,7 @@ def meanD(data):
     :param data: A split image.
     :return: The mean D plane of the given split image.
     """
+    assert issplitimage(data)
     return data[3]
 
 
@@ -159,6 +168,7 @@ def varianceA(data):
     :param data: A split image.
     :return: The variance A plane of the given split image.
     """
+    assert issplitimage(data)
     return data[4]
 
 
@@ -169,6 +179,7 @@ def varianceB(data):
     :param data: A split image.
     :return: The variance B plane of the given split image.
     """
+    assert issplitimage(data)
     return data[5]
 
 
@@ -179,6 +190,7 @@ def varianceC(data):
     :param data: A split image.
     :return: The variance C plane of the given split image.
     """
+    assert issplitimage(data)
     return data[6]
 
 
@@ -189,6 +201,7 @@ def varianceD(data):
     :param data: A split image.
     :return: The variance D plane of the given split image.
     """
+    assert issplitimage(data)
     return data[7]
 
 
@@ -199,6 +212,7 @@ def I(data):
     :param data: A split image.
     :return: The calculated I of the given data image.
     """
+    assert issplitimage(data)
     return 0.5 * (meanA(data) + meanB(data) + meanC(data) + meanD(data))
 
 
@@ -209,7 +223,7 @@ def Ivariance(data):
     :param data: A split image.
     :return: The calculated I variance of the given data image.
     """
-
+    assert issplitimage(data)
     return (0.5**2) * (
         varianceA(data) + varianceB(data) + varianceC(data) + varianceD(data)
     )
@@ -222,6 +236,7 @@ def Q(data):
     :param data: A split image.
     :return: The calculated Q of the given data image.
     """
+    assert issplitimage(data)
     return meanA(data) - meanC(data)
 
 
@@ -232,6 +247,7 @@ def U(data):
     :param data: A split image.
     :return: The calculated U of the given data image.
     """
+    assert issplitimage(data)
     return meanB(data) - meanD(data)
 
 
@@ -242,6 +258,7 @@ def Qvariance(data):
     :param data: A split image.
     :return: The calculated Q variance of the given data image.
     """
+    assert issplitimage(data)
     return varianceA(data) + varianceC(data)
 
 
@@ -252,6 +269,7 @@ def Uvariance(data):
     :param data: A split image.
     :return: The calculated U variance of the given data image.
     """
+    assert issplitimage(data)
     return varianceB(data) + varianceD(data)
 
 
@@ -262,6 +280,7 @@ def q(data):
     :param data: A split image.
     :return: The calculated q of the given data image.
     """
+    assert issplitimage(data)
     return (meanA(data) - meanC(data)) / (meanA(data) + meanC(data))
 
 
@@ -272,6 +291,7 @@ def u(data):
     :param data: A split image.
     :return: The calculated u of the given data image.
     """
+    assert issplitimage(data)
     return (meanB(data) - meanD(data)) / (meanB(data) + meanD(data))
 
 
@@ -282,6 +302,7 @@ def qvariance(data):
     :param data: A split image.
     :return: The calculated q variance of the given data image.
     """
+    assert issplitimage(data)
     return (
         4
         * (varianceA(data) * meanC(data) ** 2 + varianceC(data) * meanA(data) ** 2)
@@ -296,6 +317,7 @@ def uvariance(data):
     :param data: A split image.
     :return: The calculated u variance of the given data image.
     """
+    assert issplitimage(data)
     return (
         4
         * (varianceB(data) * meanD(data) ** 2 + varianceD(data) * meanB(data) ** 2)
