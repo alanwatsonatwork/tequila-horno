@@ -1,47 +1,78 @@
 """
 The :mod:`horno.split` module has procedures to handle split images.
 
-Unsplit images are 2D images with superpixels take through polarizing filters at
-0, 45, 90, and 135 degrees. They have the same format as trimmed, raw Polarsens™
-images (but may have undergone additional processing beyond trimming).
+Combined or unsplit images are 2D images with pixels with polarizing filters at
+0, 45, 90, and 135 degrees mixed spatially. They have the same format as
+trimmed, raw Polarsens™ images (but may have undergone additional processing
+beyond trimming).
 
-Split images are 3D arrays with (I,Q,U) planes each of which is a 2D array.
-Split images are more convenient for stacking.
+Split images are 3D arrays with the 0, 45, 90, and 135 degree planes separated.
+Each plane is a 2D array. They also have corresponding variance planes. Split
+images are more convenient for aligning and rotating.
 
 """
 
 import numpy as np
 
-# Split images are mainly for facilitating stacking.
+# Split images are mainly for facilitating alignment and rotation.
 #
-# For split images, we have the choice to use the raw planes (00, 01, 10, and
-# 11), the (I, Q, U) planes, or the (I, q, u) planes. These have different
+# For split images, we have the choice to use the raw planes (0, 45, 90, and
+# 135), the (I, Q, U) planes, or the (I, q, u) planes. These have different
 # advantages and disadvantages.
 #
-# One advantage of (I, Q, U) and (I, q, u) over the raw planes is that stars
-# have the same centers in both.
+# The (I, Q, U) and (I, q, u) over the raw planes is that stars have the same
+# centers in both even with the simple 2x2 demosaicing scheme. However, this
+# advantage can be also be obtained when using raw planes by not using them
+# explicitly, but always in combinations corresponding to (I,Q,U) or (I,q,u).
 #
 # One advantage of (I, q, u) over (I, Q, U) is that we can construct it in such
 # a way that errors are uncorrelated between q and u.
 #
-# Similarly, one advantage of the raw planes is that errors are completely
-# uncorrelated between planes.
+# One advantage of the raw planes is that errors are completely uncorrelated
+# between planes and that it is possible to derive (I,Q,U) and (I,q,u) and their
+# variances.
+#
+# Given these considerations, we use the raw planes in split images. We
+# denominate them A, B, C, and D for conciseness, corresponding to 0, 45, 90,
+# and 135 degrees.
 
 
-def makedata(I, Q, U, Ivariance, Qvariance, Uvariance):
+def makedata(
+    meanA,
+    meanB,
+    meanC,
+    meanD,
+    varianceA,
+    varianceB,
+    varianceC,
+    varianceD,
+):
     """
-    Return a split image with (I,Q,U) planes.
+    Return a split image corresponding to the given mean and variance planes.
 
-    :param I: The I plane.
-    :param Q: The Q plane.
-    :param U: The U plane.
-    :param Ivariance: The variance of the I plane.
-    :param Qvariance: The variance of the Q plane.
-    :param Uvariance: The variance of the U plane.
-    :return: The split image with (I,Q,U) planes and their variances corresponding to the parameters.
+    :param meanA: The mean A plane (0 degree).
+    :param meanB: The mean B plane (45 degree).
+    :param meanC: The mean C plane (90 degree).
+    :param meanD: The mean D plane (135 degree).
+    :param varianceA: The variance of the mean A plane.
+    :param varianceB: The variance of the mean B plane.
+    :param varianceC: The variance of the mean C plane.
+    :param varianceD: The variance of the mean D plane.
+    :return: The split image with mean A, B, C, and D planes and the corresponding variances planes.
     """
 
-    data = np.array([I, Q, U, Ivariance, Qvariance, Uvariance])
+    data = np.array(
+        [
+            meanA,
+            meanB,
+            meanC,
+            meanD,
+            varianceA,
+            varianceB,
+            varianceC,
+            varianceD,
+        ]
+    )
 
     # The astroalign package requires contingious arrays.
     data = np.ascontiguousarray(data)
@@ -51,14 +82,15 @@ def makedata(I, Q, U, Ivariance, Qvariance, Uvariance):
 
 def rotate(data, angle):
     """
-    Rotate a split array by a multiple of 90 degrees.
+    Rotate a split image by a multiple of 90 degrees.
 
-    Rotating a split array has two parts. First, a simple rotation of the array. Second, if the angle is an odd
-    multiple of 90 degrees, the sign of the Q and U planes is changed.
+    Rotating a split image has two parts. First, a simple rotation of each plane
+    of the array. Second, if the angle is an odd multiple of 90 degrees, the A
+    and C planes and the B and D planes are interchanged.
 
-    :param data: A split array.
+    :param data: A split image.
     :param angle: The rotation angle.
-    :return: The split array rotated by the angle.
+    :return: The split image rotated by the angle.
     """
 
     assert angle % 90 == 0
@@ -67,104 +99,237 @@ def rotate(data, angle):
 
     if angle % 180 != 0:
         data = makedata(
-            I(data),
-            -Q(data),
-            -U(data),
-            Ivariance(data),
-            Qvariance(data),
-            Uvariance(data),
+            meanC(data),
+            meanD(data),
+            meanA(data),
+            meanB(data),
+            varianceC(data),
+            varianceD(data),
+            varianceA(data),
+            varianceB(data),
         )
 
     return data
 
 
-def I(data):
+def meanA(data):
     """
-    Return the I plane of a split image.
+    Return the mean A plane of a split image.
 
     :param data: A split image.
-    :return: The I plane of the given data image.
+    :return: The mean A plane of the given split image.
     """
     return data[0]
 
 
-def Q(data):
+def meanB(data):
     """
-    Return the Q plane of a split image.
+    Return the mean B plane of a split image.
 
     :param data: A split image.
-    :return: The Q plane of the given data image.
+    :return: The mean B plane of the given split image.
     """
     return data[1]
 
 
-def U(data):
+def meanC(data):
     """
-    Return the U plane of a split image.
+    Return the mean C plane of a split image.
 
     :param data: A split image.
-    :return: The U plane of the given data image.
+    :return: The mean C plane of the given split image.
     """
     return data[2]
 
 
-def Ivariance(data):
+def meanD(data):
     """
-    Return the I variance plane of a split image.
+    Return the mean D plane of a split image.
 
     :param data: A split image.
-    :return: The I variance plane of the given data image.
+    :return: The mean D plane of the given split image.
     """
     return data[3]
 
 
-def Qvariance(data):
+def varianceA(data):
     """
-    Return the Q variance plane of a split image.
+    Return the variance A plane of a split image.
 
     :param data: A split image.
-    :return: The Q variance plane of the given data image.
+    :return: The variance A plane of the given split image.
     """
     return data[4]
 
 
-def Uvariance(data):
+def varianceB(data):
     """
-    Return the U variance plane of a split image.
+    Return the variance B plane of a split image.
 
     :param data: A split image.
-    :return: The U variance plane of the given data image.
+    :return: The variance B plane of the given split image.
     """
     return data[5]
 
 
-def split(data, datavariance):
+def varianceC(data):
     """
-    Return a spit image with (I,Q,U) and the corresponding variance planes.
+    Return the variance C plane of a split image.
 
-    :param data: An unsplit image.
+    :param data: A split image.
+    :return: The variance C plane of the given split image.
+    """
+    return data[6]
+
+
+def varianceD(data):
+    """
+    Return the variance D plane of a split image.
+
+    :param data: A split image.
+    :return: The variance D plane of the given split image.
+    """
+    return data[7]
+
+
+def I(data):
+    """
+    Return the calculated I plane of a split image.
+
+    :param data: A split image.
+    :return: The calculated I plane of the given data image.
+    """
+    return 0.5 * (meanA(data) + meanB(data) + meanC(data) + meanD(data))
+
+
+def Ivariance(data):
+    """
+    Return the calculated I variance plane of a split image.
+
+    :param data: A split image.
+    :return: The calculated I variance plane of the given data image.
+    """
+
+    return (0.5**2) * (
+        varianceA(data) + varianceB(data) + varianceC(data) + varianceD(data)
+    )
+
+
+def Q(data):
+    """
+    Return the calculated Q plane of a split image.
+
+    :param data: A split image.
+    :return: The calculated Q plane of the given data image.
+    """
+    return meanA(data) - meanC(data)
+
+
+def U(data):
+    """
+    Return the calculated U plane of a split image.
+
+    :param data: A split image.
+    :return: The calculated U plane of the given data image.
+    """
+    return meanB(data) - meanD(data)
+
+
+def Qvariance(data):
+    """
+    Return the calculated Q variance plane of a split image.
+
+    :param data: A split image.
+    :return: The calculated Q variance plane of the given data image.
+    """
+    return varianceA(data) + varianceC(data)
+
+
+def Uvariance(data):
+    """
+    Return the calculated U variance plane of a split image.
+
+    :param data: A split image.
+    :return: The calculated U variance plane of the given data image.
+    """
+    return varianceB(data) + varianceD(data)
+
+
+def q(data):
+    """
+    Return the calculated q plane of a split image.
+
+    :param data: A split image.
+    :return: The calculated q plane of the given data image.
+    """
+    return (meanA(data) - meanC(data)) / (meanA(data) + meanC(data))
+
+
+def u(data):
+    """
+    Return the calculated u plane of a split image.
+
+    :param data: A split image.
+    :return: The calculated u plane of the given data image.
+    """
+    return (meanB(data) - meanD(data)) / (meanB(data) + meanD(data))
+
+
+def qvariance(data):
+    """
+    Return the calculated q variance plane of a split image.
+
+    :param data: A split image.
+    :return: The calculated q variance plane of the given data image.
+    """
+    return (
+        4
+        * (varianceA(data) * meanC(data) ** 2 + varianceC(data) * meanA(data) ** 2)
+        / (meanA(data) + meanC(data)) ** 4
+    )
+
+
+def uvariance(data):
+    """
+    Return the calculated u variance plane of a split image.
+
+    :param data: A split image.
+    :return: The calculated u variance plane of the given data image.
+    """
+    return (
+        4
+        * (varianceB(data) * meanD(data) ** 2 + varianceD(data) * meanB(data) ** 2)
+        / (meanB(data) + meanD(data)) ** 4
+    )
+
+
+def split(combinedmeandata, combinedvariancedata):
+    """
+    Return a spit image corresponding to the combined (unsplit) mean and
+    variance images.
+
+    :param combineddata: A combined (unsplit) data image.
+    :param combineddatavariance: A combined (unsplit) data variance image.
     :return: The corresponding split image.
     """
 
-    data00 = data[0::2, 0::2]
-    data01 = data[0::2, 1::2]
-    data10 = data[1::2, 0::2]
-    data11 = data[1::2, 1::2]
+    meanA = combinedmeandata[0::2, 0::2]
+    meanB = combinedmeandata[0::2, 1::2]
+    meanC = combinedmeandata[1::2, 1::2]
+    meanD = combinedmeandata[1::2, 0::2]
 
-    datavariance00 = datavariance[0::2, 0::2]
-    datavariance01 = datavariance[0::2, 1::2]
-    datavariance10 = datavariance[1::2, 0::2]
-    datavariance11 = datavariance[1::2, 1::2]
+    varianceA = combinedvariancedata[0::2, 0::2]
+    varianceB = combinedvariancedata[0::2, 1::2]
+    varianceC = combinedvariancedata[1::2, 1::2]
+    varianceD = combinedvariancedata[1::2, 0::2]
 
-    # Use the nominal order 0, 45, 90, and 135 degrees.
-    I = 0.5 * (data00 + data01 + data11 + data10)
-    Q = data00 - data11
-    U = data01 - data10
-
-    Ivariance = (0.5**2) * (
-        datavariance00 + datavariance01 + datavariance10 + datavariance11
+    return makedata(
+        meanA,
+        meanB,
+        meanC,
+        meanD,
+        varianceA,
+        varianceB,
+        varianceC,
+        varianceD,
     )
-    Qvariance = datavariance00 + datavariance11
-    Uvariance = datavariance01 + datavariance10
-
-    return makedata(I, Q, U, Ivariance, Qvariance, Uvariance)

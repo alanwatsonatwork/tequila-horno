@@ -214,7 +214,7 @@ def getrawfitspaths(
         relativepaths = [relativepaths]
     relativepaths = sorted(
         flatten(
-            glob.glob(relativepath, root_dir=rawfitsdirectory)
+            glob.glob(relativepath, root_dir=rawfitsdirectory, recursive=True)
             for relativepath in relativepaths
         )
     )

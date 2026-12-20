@@ -17,15 +17,15 @@ def alignobjects(
     datalist,
     referencedata=None,
     noutput=None,
-    name="alignobjects",
-    logger=None,
-    silent=False,
-    verbose=False,
     show=True,
     findkwargs={
         "max_control_points": 4,
         "min_area": 5,
     },
+    name="alignobjects",
+    logger=None,
+    silent=False,
+    verbose=False,
 ):
 
     logger = horno.log.getlogger(logger)
@@ -98,7 +98,7 @@ def alignobjects(
             targetxy = np.array(targetxy) + np.array([marginx, marginy])
 
             horno.image.show(
-                horno.split.dataI(aligneddata),
+                horno.split.I(aligneddata),
                 aperturexy=sourcexy,
                 apertureradius=20,
                 aperturecolor="cyan",
@@ -117,11 +117,11 @@ def alignobjects(
 
 def coaddobjects(
     aligneddatalist,
+    show=True,
     name="coaddobjects",
     logger=None,
     silent=False,
     verbose=False,
-    show=True,
 ):
 
     logger = horno.log.getlogger(logger)
@@ -129,46 +129,52 @@ def coaddobjects(
     if not silent or verbose:
         logger(name, "coadding %d objects." % len(aligneddatalist))
 
-    alignedplanelist = [horno.split.I(data) for data in aligneddatalist]
-    coaddedI = horno.image.mean(alignedplanelist, axis=0)
+    alignedplanelist = [horno.split.meanA(data) for data in aligneddatalist]
+    meanA = horno.image.mean(alignedplanelist, axis=0)
+    alignedplanelist = [horno.split.meanB(data) for data in aligneddatalist]
+    meanB = horno.image.mean(alignedplanelist, axis=0)
+    alignedplanelist = [horno.split.meanC(data) for data in aligneddatalist]
+    meanC = horno.image.mean(alignedplanelist, axis=0)
+    alignedplanelist = [horno.split.meanD(data) for data in aligneddatalist]
+    meanD = horno.image.mean(alignedplanelist, axis=0)
 
-    alignedplanelist = [horno.split.Q(data) for data in aligneddatalist]
-    coaddedQ = horno.image.mean(alignedplanelist, axis=0)
-
-    alignedplanelist = [horno.split.U(data) for data in aligneddatalist]
-    coaddedU = horno.image.mean(alignedplanelist, axis=0)
-
-    alignedplanelist = [horno.split.Ivariance(data) for data in aligneddatalist]
-    coaddedIvariance = np.nansum(alignedplanelist, axis=0) / (
+    alignedplanelist = [horno.split.varianceA(data) for data in aligneddatalist]
+    varianceA = np.nansum(alignedplanelist, axis=0) / (
+        np.count_nonzero(~np.isnan(alignedplanelist), axis=0) ** 2
+    )
+    alignedplanelist = [horno.split.varianceB(data) for data in aligneddatalist]
+    varianceB = np.nansum(alignedplanelist, axis=0) / (
+        np.count_nonzero(~np.isnan(alignedplanelist), axis=0) ** 2
+    )
+    alignedplanelist = [horno.split.varianceC(data) for data in aligneddatalist]
+    varianceC = np.nansum(alignedplanelist, axis=0) / (
+        np.count_nonzero(~np.isnan(alignedplanelist), axis=0) ** 2
+    )
+    alignedplanelist = [horno.split.varianceD(data) for data in aligneddatalist]
+    varianceD = np.nansum(alignedplanelist, axis=0) / (
         np.count_nonzero(~np.isnan(alignedplanelist), axis=0) ** 2
     )
 
-    alignedplanelist = [horno.split.Qvariance(data) for data in aligneddatalist]
-    coaddedUvariance = np.nansum(alignedplanelist, axis=0) / (
-        np.count_nonzero(~np.isnan(alignedplanelist), axis=0) ** 2
-    )
-
-    alignedplanelist = [horno.split.Uvariance(data) for data in aligneddatalist]
-    coaddedQvariance = np.nansum(alignedplanelist, axis=0) / (
-        np.count_nonzero(~np.isnan(alignedplanelist), axis=0) ** 2
+    data = horno.split.makedata(
+        meanA,
+        meanB,
+        meanC,
+        meanD,
+        varianceA,
+        varianceB,
+        varianceC,
+        varianceD,
     )
 
     if show:
-        horno.image.show(coaddedI)
-        horno.image.show(coaddedQ)
-        horno.image.show(coaddedU)
-        horno.image.show(np.sqrt(coaddedIvariance))
-        horno.image.show(np.sqrt(coaddedQvariance))
-        horno.image.show(np.sqrt(coaddedUvariance))
+        horno.image.show(horno.split.I(data))
+        horno.image.show(horno.split.Q(data))
+        horno.image.show(horno.split.U(data))
+        horno.image.show(np.sqrt(horno.split.Ivariance(data)))
+        horno.image.show(np.sqrt(horno.split.Qvariance(data)))
+        horno.image.show(np.sqrt(horno.split.Uvariance(data)))
 
     if not silent or verbose:
         logger(name, "finished.")
 
-    return horno.split.makedata(
-        coaddedI,
-        coaddedQ,
-        coaddedU,
-        coaddedIvariance,
-        coaddedQvariance,
-        coaddedUvariance,
-    )
+    return data
