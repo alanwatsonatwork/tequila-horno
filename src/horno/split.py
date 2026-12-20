@@ -194,20 +194,20 @@ def varianceD(data):
 
 def I(data):
     """
-    Return the calculated I plane of a split image.
+    Return the calculated I of a split image.
 
     :param data: A split image.
-    :return: The calculated I plane of the given data image.
+    :return: The calculated I of the given data image.
     """
     return 0.5 * (meanA(data) + meanB(data) + meanC(data) + meanD(data))
 
 
 def Ivariance(data):
     """
-    Return the calculated I variance plane of a split image.
+    Return the calculated I variance of a split image.
 
     :param data: A split image.
-    :return: The calculated I variance plane of the given data image.
+    :return: The calculated I variance of the given data image.
     """
 
     return (0.5**2) * (
@@ -217,70 +217,70 @@ def Ivariance(data):
 
 def Q(data):
     """
-    Return the calculated Q plane of a split image.
+    Return the calculated Q of a split image.
 
     :param data: A split image.
-    :return: The calculated Q plane of the given data image.
+    :return: The calculated Q of the given data image.
     """
     return meanA(data) - meanC(data)
 
 
 def U(data):
     """
-    Return the calculated U plane of a split image.
+    Return the calculated U of a split image.
 
     :param data: A split image.
-    :return: The calculated U plane of the given data image.
+    :return: The calculated U of the given data image.
     """
     return meanB(data) - meanD(data)
 
 
 def Qvariance(data):
     """
-    Return the calculated Q variance plane of a split image.
+    Return the calculated Q variance of a split image.
 
     :param data: A split image.
-    :return: The calculated Q variance plane of the given data image.
+    :return: The calculated Q variance of the given data image.
     """
     return varianceA(data) + varianceC(data)
 
 
 def Uvariance(data):
     """
-    Return the calculated U variance plane of a split image.
+    Return the calculated U variance of a split image.
 
     :param data: A split image.
-    :return: The calculated U variance plane of the given data image.
+    :return: The calculated U variance of the given data image.
     """
     return varianceB(data) + varianceD(data)
 
 
 def q(data):
     """
-    Return the calculated q plane of a split image.
+    Return the calculated q of a split image.
 
     :param data: A split image.
-    :return: The calculated q plane of the given data image.
+    :return: The calculated q of the given data image.
     """
     return (meanA(data) - meanC(data)) / (meanA(data) + meanC(data))
 
 
 def u(data):
     """
-    Return the calculated u plane of a split image.
+    Return the calculated u of a split image.
 
     :param data: A split image.
-    :return: The calculated u plane of the given data image.
+    :return: The calculated u of the given data image.
     """
     return (meanB(data) - meanD(data)) / (meanB(data) + meanD(data))
 
 
 def qvariance(data):
     """
-    Return the calculated q variance plane of a split image.
+    Return the calculated q variance of a split image.
 
     :param data: A split image.
-    :return: The calculated q variance plane of the given data image.
+    :return: The calculated q variance of the given data image.
     """
     return (
         4
@@ -291,10 +291,10 @@ def qvariance(data):
 
 def uvariance(data):
     """
-    Return the calculated u variance plane of a split image.
+    Return the calculated u variance of a split image.
 
     :param data: A split image.
-    :return: The calculated u variance plane of the given data image.
+    :return: The calculated u variance of the given data image.
     """
     return (
         4
