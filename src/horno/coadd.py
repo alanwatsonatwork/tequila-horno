@@ -15,13 +15,11 @@ np.seterr(invalid="ignore")
 def alignobjects(
     headerlist,
     datalist,
+    shiftslist=None,
     referencedata=None,
     noutput=None,
     show=True,
-    findkwargs={
-        "max_control_points": 4,
-        "min_area": 5,
-    },
+    findkwargs={},
     name="alignobjects",
     logger=None,
     silent=False,
@@ -30,51 +28,84 @@ def alignobjects(
 
     logger = horno.log.getlogger(logger)
 
-    if referencedata is None:
-        if verbose:
-            logger(name, "using first image as reference.")
-        referencedata = datalist[0]
+    if shiftslist is None:
 
-    referenceI = horno.split.I(referencedata)
+        if verbose:
+            logger(name, "determining shifts.")
+
+        shiftslist = []
+
+        if referencedata is None:
+            if verbose:
+                logger(name, "using first image as reference.")
+            referencedata = datalist[0]
+
+        referenceI = horno.split.I(referencedata)
+
+        for header, data in zip(headerlist, datalist):
+
+            fitsname = os.path.basename(header["ORIGNAME"])
+
+            if not silent or verbose:
+                logger(name, "determining offset for object %s." % fitsname)
+
+            I = horno.split.I(data)
+
+            try:
+                T, (sourcexy, targetxy) = astroalign.find_transform(
+                    I, referenceI, **findkwargs
+                )
+
+            except:
+                if show:
+                    horno.image.show(I)
+                logger(name, "warning: unable to determine offsets for %s." % fitsname)
+                continue
+
+            if verbose:
+                logger(name, "found %d stars in reference image." % len(targetxy))
+                logger(name, "found %d stars in image." % len(sourcexy))
+
+            ax = T.params[0, 0]
+            ay = T.params[1, 0]
+            theta = math.atan2(ay, ax)
+            k = round(np.degrees(theta) / 90)
+            if k != 0:
+                logger(name, "warning: %s has an unexpected rotation." % fitsname)
+                continue
+
+            dx = round(T.params[0, 2])
+            dy = round(T.params[1, 2])
+
+            if verbose:
+                logger(name, "shifts are dy = %+d and dx = %+d." % (dy, dx))
+
+            if show:
+                sourcexy = np.array(sourcexy) + np.array([x0, y0])
+                targetxy = np.array(targetxy) + np.array([marginx, marginy])
+                horno.image.show(
+                    horno.split.I(aligneddata),
+                    aperturexy=sourcexy,
+                    apertureradius=20,
+                    aperturecolor="cyan",
+                    secondaperturexy=targetxy,
+                    secondapertureradius=40,
+                    secondaperturecolor="violet",
+                )
+
+            shiftslist.append([dy, dx])
 
     aligneddatalist = []
 
-    for header, data in zip(headerlist, datalist):
+    for header, data, shift in zip(headerlist, datalist, shiftslist):
 
         fitsname = os.path.basename(header["ORIGNAME"])
 
         if not silent or verbose:
             logger(name, "aligning object %s." % fitsname)
 
-        I = horno.split.I(data)
-
-        try:
-            T, (sourcexy, targetxy) = astroalign.find_transform(
-                I, referenceI, **findkwargs
-            )
-
-        except:
-            if show:
-                horno.image.show(I)
-            logger(name, "warning: unable to align %s." % fitsname)
-            continue
-
-        if verbose:
-            logger(name, "found %d stars in reference image." % len(targetxy))
-            logger(name, "found %d stars in image." % len(sourcexy))
-
-        ax = T.params[0, 0]
-        ay = T.params[1, 0]
-        theta = math.atan2(ay, ax)
-        k = round(np.degrees(theta) / 90)
-        if k != 0:
-            logger(name, "warning: %s has an unexpected rotation." % fitsname)
-            continue
-
-        dx = round(T.params[0, 2])
-        dy = round(T.params[1, 2])
-        if verbose:
-            logger(name, "shifts are dy = %+d and dx = %+d." % (dy, dx))
+        dy = shift[0]
+        dx = shift[1]
 
         datanz = data.shape[0]
         if noutput is None:
@@ -89,23 +120,8 @@ def alignobjects(
         x1 = x0 + data.shape[2]
 
         aligneddata = np.full((datanz, noutput, noutput), np.nan)
-
         aligneddata[:, y0:y1, x0:x1] = data
 
-        if show:
-
-            sourcexy = np.array(sourcexy) + np.array([x0, y0])
-            targetxy = np.array(targetxy) + np.array([marginx, marginy])
-
-            horno.image.show(
-                horno.split.I(aligneddata),
-                aperturexy=sourcexy,
-                apertureradius=20,
-                aperturecolor="cyan",
-                secondaperturexy=targetxy,
-                secondapertureradius=40,
-                secondaperturecolor="violet",
-            )
         aligneddatalist.append(aligneddata)
 
     if not silent or verbose:
