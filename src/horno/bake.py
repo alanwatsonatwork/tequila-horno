@@ -103,6 +103,7 @@ def readdark(
     silent=False,
     verbose=False,
 ):
+
     logger = horno.log.getlogger(logger)
 
     if tag is None:
@@ -387,8 +388,10 @@ def bake(
 def makedark(
     fitspaths,
     exposuretime,
+    detectortemperature,
     readmode,
-    detectortemperature=None,
+    mindetectortemperature=None,
+    maxdetectortemperature=None,
     fitspathsslice=None,
     tag=None,
     name="makedark",
@@ -418,8 +421,10 @@ def makedark(
     fitspathlist = horno.path.getrawfitspaths(
         fitspaths,
         exposuretime=exposuretime,
-        detectortemperature=detectortemperature,
         readmode=readmode,
+        detectortemperature=detectortemperature,
+        mindetectortemperature=mindetectortemperature,
+        maxdetectortemperature=maxdetectortemperature,
         fitspathsslice=fitspathsslice,
         name=name,
         logger=logger,
@@ -527,6 +532,11 @@ def makedark(
 
 def makeflat(
     fitspaths,
+    exposuretime=None,
+    detectortemperature=None,
+    mindetectortemperature=None,
+    maxdetectortemperature=None,
+    readmode=None,
     fitspathsslice=None,
     tag=None,
     pmax=0.2,
@@ -549,7 +559,17 @@ def makeflat(
     logger(name, "making flat without mask.")
 
     fitspathlist = horno.path.getrawfitspaths(
-        fitspaths, fitspathsslice=fitspathsslice, name=name, logger=logger
+        fitspaths,
+        exposuretime=exposuretime,
+        readmode=readmode,
+        detectortemperature=detectortemperature,
+        mindetectortemperature=mindetectortemperature,
+        maxdetectortemperature=maxdetectortemperature,
+        fitspathsslice=fitspathsslice,
+        name=name,
+        logger=logger,
+        silent=silent,
+        verbose=verbose,
     )
 
     if len(fitspathlist) == 0:
@@ -745,6 +765,11 @@ def makeflat(
 
 def makeobjects(
     fitspaths,
+    exposuretime=None,
+    detectortemperature=None,
+    mindetectortemperature=None,
+    maxdetectortemperature=None,
+    readmode=None,
     fitspathsslice=None,
     dooffset=True,
     dotrim=True,
@@ -763,13 +788,23 @@ def makeobjects(
 
     ############################################################################
 
-    if verbose:
+    if verbose or not silent:
         logger(name, "making objects from %s." % fitspaths)
 
     ############################################################################
 
     fitspathlist = horno.path.getrawfitspaths(
-        fitspaths, fitspathsslice=fitspathsslice, name=name, logger=logger
+        fitspaths,
+        exposuretime=exposuretime,
+        readmode=readmode,
+        detectortemperature=detectortemperature,
+        mindetectortemperature=mindetectortemperature,
+        maxdetectortemperature=maxdetectortemperature,
+        fitspathsslice=fitspathsslice,
+        name=name,
+        logger=logger,
+        silent=silent,
+        verbose=verbose,
     )
 
     if len(fitspathlist) == 0:
@@ -779,8 +814,8 @@ def makeobjects(
     headerlist = []
     datalist = []
     for fitspath in fitspathlist:
-        if not silent:
-            logger(name, "making object from %s." % os.path.basename(fitspath))
+        if verbose or not silent:
+            logger(name, "making object from file %s." % os.path.basename(fitspath))
         header, data = bake(
             fitspath,
             name="makeobjects",
