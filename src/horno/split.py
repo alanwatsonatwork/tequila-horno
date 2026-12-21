@@ -325,7 +325,9 @@ def uvariance(data):
     )
 
 
-def split(combinedmeandata, combinedvariancedata):
+def split(
+    combinedmeandata, combinedvariancedata, demosaicingalgorithm="independent-2x2"
+):
     """
     Return a spit image corresponding to the combined (unsplit) mean and
     variance images.
@@ -335,15 +337,119 @@ def split(combinedmeandata, combinedvariancedata):
     :return: The corresponding split image.
     """
 
-    meanA = combinedmeandata[0::2, 0::2]
-    meanB = combinedmeandata[0::2, 1::2]
-    meanC = combinedmeandata[1::2, 1::2]
-    meanD = combinedmeandata[1::2, 0::2]
+    if (
+        demosaicingalgorithm == "independent-2x2"
+        or demosaicingalgorithm == "independent-2×2"
+    ):
 
-    varianceA = combinedvariancedata[0::2, 0::2]
-    varianceB = combinedvariancedata[0::2, 1::2]
-    varianceC = combinedvariancedata[1::2, 1::2]
-    varianceD = combinedvariancedata[1::2, 0::2]
+        meanA = combinedmeandata[0::2, 0::2]
+        meanB = combinedmeandata[0::2, 1::2]
+        meanC = combinedmeandata[1::2, 1::2]
+        meanD = combinedmeandata[1::2, 0::2]
+
+        varianceA = combinedvariancedata[0::2, 0::2]
+        varianceB = combinedvariancedata[0::2, 1::2]
+        varianceC = combinedvariancedata[1::2, 1::2]
+        varianceD = combinedvariancedata[1::2, 0::2]
+
+    elif (
+        demosaicingalgorithm == "independent-3x3"
+        or demosaicingalgorithm == "independent-3×3"
+    ):
+
+        unsplitny, unsplitnx = combinedmeandata.shape
+
+        splitny = unsplitny // 3
+        splitnx = unsplitnx // 3
+
+        meanA = np.zeros([splitny, splitnx])
+        meanB = np.zeros([splitny, splitnx])
+        meanC = np.zeros([splitny, splitnx])
+        meanD = np.zeros([splitny, splitnx])
+
+        varianceA = np.zeros([splitny, splitnx])
+        varianceB = np.zeros([splitny, splitnx])
+        varianceC = np.zeros([splitny, splitnx])
+        varianceD = np.zeros([splitny, splitnx])
+
+        for iy in range(0, splitny):
+            for ix in range(0, splitnx):
+
+                meancenter = combinedmeandata[iy * 3 + 1, ix * 3 + 1]
+                meancorners = 0.25 * (
+                    combinedmeandata[iy * 3 + 0, ix * 3 + 0]
+                    + combinedmeandata[iy * 3 + 2, ix * 3 + 0]
+                    + combinedmeandata[iy * 3 + 0, ix * 3 + 2]
+                    + combinedmeandata[iy * 3 + 2, ix * 3 + 2]
+                )
+                meanvertical = 0.5 * (
+                    combinedmeandata[iy * 3 + 0, ix * 3 + 1]
+                    + combinedmeandata[iy * 3 + 2, ix * 3 + 1]
+                )
+                meanhorizontal = 0.5 * (
+                    combinedmeandata[iy * 3 + 1, ix * 3 + 0]
+                    + combinedmeandata[iy * 3 + 1, ix * 3 + 2]
+                )
+
+                variancecenter = combinedvariancedata[iy * 3 + 1, ix * 3 + 1]
+                variancecorners = (0.25**2) * (
+                    combinedvariancedata[iy * 3 + 0, ix * 3 + 0]
+                    + combinedvariancedata[iy * 3 + 2, ix * 3 + 0]
+                    + combinedvariancedata[iy * 3 + 0, ix * 3 + 2]
+                    + combinedvariancedata[iy * 3 + 2, ix * 3 + 2]
+                )
+                variancevertical = (0.5**2) * (
+                    combinedvariancedata[iy * 3 + 0, ix * 3 + 1]
+                    + combinedvariancedata[iy * 3 + 2, ix * 3 + 1]
+                )
+                variancehorizontal = (0.5**2) * (
+                    combinedvariancedata[iy * 3 + 1, ix * 3 + 0]
+                    + combinedvariancedata[iy * 3 + 1, ix * 3 + 2]
+                )
+
+                if iy % 2 == 0 and ix % 2 == 0:
+                    meanA[iy, ix] = meancorners
+                    meanB[iy, ix] = meanvertical
+                    meanC[iy, ix] = meancenter
+                    meanD[iy, ix] = meanhorizontal
+                    varianceA[iy, ix] = variancecorners
+                    varianceB[iy, ix] = variancevertical
+                    varianceC[iy, ix] = variancecenter
+                    varianceD[iy, ix] = variancehorizontal
+
+                elif iy % 2 == 0 and ix % 2 == 1:
+                    meanA[iy, ix] = meanvertical
+                    meanB[iy, ix] = meancorners
+                    meanC[iy, ix] = meanhorizontal
+                    meanD[iy, ix] = meancenter
+                    varianceA[iy, ix] = variancevertical
+                    varianceB[iy, ix] = variancecorners
+                    varianceC[iy, ix] = variancehorizontal
+                    varianceD[iy, ix] = variancecenter
+
+                elif iy % 2 == 1 and ix % 2 == 0:
+                    meanA[iy, ix] = meanhorizontal
+                    meanB[iy, ix] = meancenter
+                    meanC[iy, ix] = meanvertical
+                    meanD[iy, ix] = meancorners
+                    varianceA[iy, ix] = variancehorizontal
+                    varianceB[iy, ix] = variancecenter
+                    varianceC[iy, ix] = variancevertical
+                    varianceD[iy, ix] = variancecorners
+
+                elif iy % 2 == 1 and ix % 2 == 1:
+                    meanA[iy, ix] = meancenter
+                    meanB[iy, ix] = meanhorizontal
+                    meanC[iy, ix] = meancorners
+                    meanD[iy, ix] = meanvertical
+                    varianceA[iy, ix] = variancecenter
+                    varianceB[iy, ix] = variancehorizontal
+                    varianceC[iy, ix] = variancecorners
+                    varianceD[iy, ix] = variancevertical
+
+    else:
+
+        raise RuntimeError('unknown demosaicing algorithm "%s".' % demosaicingalgorithm)
 
     return makedata(
         meanA,

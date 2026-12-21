@@ -271,6 +271,7 @@ def bake(
     dorotate=False,
     nwindow=None,
     nmargin=0,
+    demosaicingalgorithm="independent-2x2",
     logger=None,
     silent=False,
     verbose=False,
@@ -371,7 +372,9 @@ def bake(
             gain = horno.instrument.gain(header)
             readnoise = horno.instrument.readnoise(header)
             datavariance = (np.maximum(data * gain, 0) + readnoise**2) / (gain**2)
-            data = horno.split.split(data, datavariance)
+            data = horno.split.split(
+                data, datavariance, demosaicingalgorithm=demosaicingalgorithm
+            )
 
             if dorotate:
                 if verbose:
@@ -749,6 +752,7 @@ def makeobjects(
     doflat=True,
     dosplit=True,
     dorotate=True,
+    demosaicingalgorithm="independent-2x2",
     name="makeobjects",
     logger=None,
     silent=False,
@@ -786,6 +790,7 @@ def makeobjects(
             doflat=doflat,
             dosplit=dosplit,
             dorotate=dorotate,
+            demosaicingalgorithm=demosaicingalgorithm,
             silent=silent,
             verbose=verbose,
         )
