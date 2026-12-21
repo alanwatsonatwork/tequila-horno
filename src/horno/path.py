@@ -31,7 +31,7 @@ def setrawfitsdirectory(
     logger = horno.log.getlogger(logger)
 
     if verbose or not silent:
-        logger(name, 'setting raw fFITSits directory to "%s".' % (directory))
+        logger(name, 'setting raw FITS directory to "%s".' % (directory))
 
     global rawfitsdirectory
     rawfitsdirectory = directory
