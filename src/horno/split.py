@@ -338,6 +338,13 @@ def split(
     :param combineddatavariance: A combined (unsplit) data variance image. If
         this is ``None``, then fake variance images corresponding to all NaNs
         are used.
+    :param demosaicingalgorithm: The demosaicing algorithm used to split the
+        data into planes. Two algorithms are available: ``"independent-2×2"``
+        and ``"independent-3×3"``. (The aliases ``"independent-2x2"`` and
+        ``"independent-2x2"`` are also recognized.) These average pixels with
+        the same polarization in independent groups of 2×2 or 3×3 input pixels
+        in the combined images to produce values in the mean planes of the split
+        image. The variances are also calculated appropriately.
     :return: The corresponding split image.
     """
 

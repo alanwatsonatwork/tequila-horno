@@ -262,7 +262,16 @@ variance images.</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>combineddata</strong> – A combined (unsplit) data image.</p></li>
-<li><p><strong>combineddatavariance</strong> – A combined (unsplit) data variance image.</p></li>
+<li><p><strong>combineddatavariance</strong> – A combined (unsplit) data variance image. If
+this is <code class="docutils literal notranslate"><span class="pre">None</span></code>, then fake variance images corresponding to all NaNs
+are used.</p></li>
+<li><p><strong>demosaicingalgorithm</strong> – The demosaicing algorithm used to split the
+data into planes. Two algorithms are available: <code class="docutils literal notranslate"><span class="pre">&quot;independent-2×2&quot;</span></code>
+and <code class="docutils literal notranslate"><span class="pre">&quot;independent-3×3&quot;</span></code>. (The aliases <code class="docutils literal notranslate"><span class="pre">&quot;independent-2x2&quot;</span></code> and
+<code class="docutils literal notranslate"><span class="pre">&quot;independent-2x2&quot;</span></code> are also recognized.) These average pixels with
+the same polarization in independent groups of 2×2 or 3×3 input pixels
+in the combined images to produce values in the mean planes of the split
+image. The variances are also calculated appropriately.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
