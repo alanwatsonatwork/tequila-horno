@@ -58,7 +58,10 @@ def alignobjects(
 
             except:
                 if show:
-                    horno.image.show(I)
+                    horno.image.show(
+                        I,
+                        zscale=True,
+                    )
                 logger(name, "warning: unable to determine offsets for %s." % fitsname)
                 continue
 
@@ -81,16 +84,17 @@ def alignobjects(
                 logger(name, "shifts are dy = %+d and dx = %+d." % (dy, dx))
 
             if show:
-                sourcexy = np.array(sourcexy) + np.array([x0, y0])
-                targetxy = np.array(targetxy) + np.array([marginx, marginy])
+                sourcexy = np.array(sourcexy)
+                targetxy = np.array(targetxy) - np.array([dx, dy])
                 horno.image.show(
-                    horno.split.I(aligneddata),
+                    I,
                     aperturexy=sourcexy,
                     apertureradius=20,
                     aperturecolor="cyan",
                     secondaperturexy=targetxy,
                     secondapertureradius=40,
                     secondaperturecolor="violet",
+                    zscale=True,
                 )
 
             shiftslist.append([dy, dx])
@@ -183,12 +187,12 @@ def coaddobjects(
     )
 
     if show:
-        horno.image.show(horno.split.I(data))
-        horno.image.show(horno.split.Q(data))
-        horno.image.show(horno.split.U(data))
-        horno.image.show(np.sqrt(horno.split.Ivariance(data)))
-        horno.image.show(np.sqrt(horno.split.Qvariance(data)))
-        horno.image.show(np.sqrt(horno.split.Uvariance(data)))
+        horno.image.show(horno.split.I(data), zscale=True)
+        horno.image.show(horno.split.Q(data), zscale=True)
+        horno.image.show(horno.split.U(data), zscale=True)
+        horno.image.show(np.sqrt(horno.split.Ivariance(data)), zscale=True)
+        horno.image.show(np.sqrt(horno.split.Qvariance(data)), zscale=True)
+        horno.image.show(np.sqrt(horno.split.Uvariance(data)), zscale=True)
 
     if not silent or verbose:
         logger(name, "finished.")
