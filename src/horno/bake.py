@@ -764,7 +764,7 @@ def makeflat(
 
 
 def makeobjects(
-    relativefitspaths,
+    fitspaths,
     exposuretime=None,
     detectortemperature=None,
     mindetectortemperature=None,
