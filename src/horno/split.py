@@ -326,16 +326,23 @@ def uvariance(data):
 
 
 def split(
-    combinedmeandata, combinedvariancedata, demosaicingalgorithm="independent-2x2"
+    combinedmeandata,
+    combinedvariancedata,
+    demosaicingalgorithm="independent-2x2",
 ):
     """
     Return a spit image corresponding to the combined (unsplit) mean and
     variance images.
 
     :param combineddata: A combined (unsplit) data image.
-    :param combineddatavariance: A combined (unsplit) data variance image.
+    :param combineddatavariance: A combined (unsplit) data variance image. If
+        this is ``None``, then fake variance images corresponding to all NaNs
+        are used.
     :return: The corresponding split image.
     """
+
+    if combinedvariancedata is None:
+        combinedvariancedata = np.full(combinedmeandata.shape, np.nan)
 
     if (
         demosaicingalgorithm == "independent-2x2"
