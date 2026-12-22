@@ -157,11 +157,14 @@ def getrawfitspaths(
     If ``readmode`` is not ``None``, then files which do not have that readmode
     are eliminated from the list.
 
-    If ``detectortemperature`` is not ``None``, then files for which the rounded detector temperature is not equal to the value are eliminated from the list.
+    If ``detectortemperature`` is not ``None``, then files for which the rounded
+    detector temperature is not equal to the value are eliminated from the list.
 
-    If ``maxdetectortemperature`` is not ``None``, then files for which the  detector temperature is greater than the value are eliminated from the list.
+    If ``maxdetectortemperature`` is not ``None``, then files for which the
+    detector temperature is greater than the value are eliminated from the list.
 
-    If ``mindetectortemperature`` is not ``None``, then files for which the  detector temperature is less than the value are eliminated from the list.
+    If ``mindetectortemperature`` is not ``None``, then files for which the
+    detector temperature is less than the value are eliminated from the list.
 
     Finally, if ``fitspathsslice`` is not ``None``, then this list is sliced.
 
@@ -169,7 +172,7 @@ def getrawfitspaths(
         expansion must give a list of names of FITS files or compressed FITS
         files.
 
-    :param exposuretime: An number or ``None``. If it is not ``None``, then
+    :param exposuretime: A number or ``None``. If it is not ``None``, then
         files whose exposure time is not equal to the value are eliminated from
         the expanded list.
 

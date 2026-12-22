@@ -764,7 +764,7 @@ def makeflat(
 
 
 def makeobjects(
-    fitspaths,
+    relativefitspaths,
     exposuretime=None,
     detectortemperature=None,
     mindetectortemperature=None,
@@ -783,6 +783,61 @@ def makeobjects(
     silent=False,
     verbose=False,
 ):
+    """
+    Return a list of reduced object headers and data arrays.
+
+    :param fitspaths:
+        A pattern or list of patterns to be expanded by :func:`glob.glob`
+        relative to the directory set by :func:`horno.path.setrawfitsdirectory`.
+        The expansion must give a list of names of FITS files or compressed FITS
+        files.
+
+    :param exposuretime:
+        A number or ``None``. If it is not ``None``, then files whose exposure
+        time is not equal to the value are eliminated from the expanded list.
+
+    :param detectortemperature:
+        A number or ``None``. If it is not ``None``, then files whose rounded
+        detector temperature is not equal to the value are eliminated from the
+        expanded list.
+
+    :param maxdetectortemperature:
+        A number or ``None``. If it is not ``None``, then files whose detector
+        temperature is greater than the value are eliminated from the expanded
+        list.
+
+    :param mindetectortemperature:
+        A number or ``None``. If it is not ``None``, then files whose detector
+        temperature is less than the value are eliminated from the expanded
+        list.
+
+    :param readmode:
+        A read mode as a string or ``None``. If it is not ``None``, then files
+        whose read mode is not equal to the value are eliminated from the
+        expanded list.
+
+    :param fitspathsslice:
+        A slice, either of the string ``"firsthalf"`` or ``"secondhalf"``, or
+        ``None``. If it is not ``None``, then the expanded and filtered list
+        is sliced before being returned. The special values ``"firsthalf"`` or
+        ``"secondhalf"`` refer, as might be expected, to slices containing the
+        first half and second half of the file names.
+
+    :param dooffset: Correct for the offset. Defaults to ``True``.
+    :param dotrim: Trim the image. Defaults to ``True``.
+    :param dodark: Subtract a dark. Defaults to ``True``.
+    :param doflat: Divided by a flat. Defaults to ``True``.
+    :param dosplit: Split into planes. Defaults to ``True``.
+    :param dorotate: Rotated to the standard orientation. Defaults to ``True``.
+    :param demosaicingalgorithm: The demosaicing algorithm to use when splitting the image. The options are ``"independent-2x2"`` and ``"independent-3x3"``. Defaults to ``"independent-2x2"``.
+
+    :param name: Standard logger parameter. Defaults to "getrawfitspaths".
+    :param logger: Standard logger parameter. Defaults to None.
+    :param silent: Standard logger parameter. Defaults to False.
+    :param verbose: Standard logger parameter. Defaults to False.
+
+    :return: A list of headers and data arrays of the reduced object images.
+    """
 
     logger = horno.log.getlogger(logger)
 

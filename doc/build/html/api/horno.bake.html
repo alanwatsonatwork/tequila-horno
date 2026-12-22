@@ -35,6 +35,55 @@
             
   <section id="module-horno.bake">
 <span id="horno-bake"></span><h1>horno.bake<a class="headerlink" href="#module-horno.bake" title="Link to this heading">¶</a></h1>
+<dl class="py function">
+<dt class="sig sig-object py" id="horno.bake.makeobjects">
+<span class="sig-prename descclassname"><span class="pre">horno.bake.</span></span><span class="sig-name descname"><span class="pre">makeobjects</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">relativefitspaths</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exposuretime</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">detectortemperature</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mindetectortemperature</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxdetectortemperature</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">readmode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fitspathsslice</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dooffset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dotrim</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dodark</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">doflat</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dosplit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dorotate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">demosaicingalgorithm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'independent-2x2'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'makeobjects'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">silent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.bake.makeobjects" title="Link to this definition">¶</a></dt>
+<dd><p>Return a list of reduced object headers and data arrays.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>fitspaths</strong> – A pattern or list of patterns to be expanded by <code class="xref py py-func docutils literal notranslate"><span class="pre">glob.glob()</span></code>
+relative to the directory set by <a class="reference internal" href="horno.path.html#horno.path.setrawfitsdirectory" title="horno.path.setrawfitsdirectory"><code class="xref py py-func docutils literal notranslate"><span class="pre">horno.path.setrawfitsdirectory()</span></code></a>.
+The expansion must give a list of names of FITS files or compressed FITS
+files.</p></li>
+<li><p><strong>exposuretime</strong> – A number or <code class="docutils literal notranslate"><span class="pre">None</span></code>. If it is not <code class="docutils literal notranslate"><span class="pre">None</span></code>, then files whose exposure
+time is not equal to the value are eliminated from the expanded list.</p></li>
+<li><p><strong>detectortemperature</strong> – A number or <code class="docutils literal notranslate"><span class="pre">None</span></code>. If it is not <code class="docutils literal notranslate"><span class="pre">None</span></code>, then files whose rounded
+detector temperature is not equal to the value are eliminated from the
+expanded list.</p></li>
+<li><p><strong>maxdetectortemperature</strong> – A number or <code class="docutils literal notranslate"><span class="pre">None</span></code>. If it is not <code class="docutils literal notranslate"><span class="pre">None</span></code>, then files whose detector
+temperature is greater than the value are eliminated from the expanded
+list.</p></li>
+<li><p><strong>mindetectortemperature</strong> – A number or <code class="docutils literal notranslate"><span class="pre">None</span></code>. If it is not <code class="docutils literal notranslate"><span class="pre">None</span></code>, then files whose detector
+temperature is less than the value are eliminated from the expanded
+list.</p></li>
+<li><p><strong>readmode</strong> – A read mode as a string or <code class="docutils literal notranslate"><span class="pre">None</span></code>. If it is not <code class="docutils literal notranslate"><span class="pre">None</span></code>, then files
+whose read mode is not equal to the value are eliminated from the
+expanded list.</p></li>
+<li><p><strong>fitspathsslice</strong> – A slice, either of the string <code class="docutils literal notranslate"><span class="pre">&quot;firsthalf&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;secondhalf&quot;</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">None</span></code>. If it is not <code class="docutils literal notranslate"><span class="pre">None</span></code>, then the expanded and filtered list
+is sliced before being returned. The special values <code class="docutils literal notranslate"><span class="pre">&quot;firsthalf&quot;</span></code> or
+<code class="docutils literal notranslate"><span class="pre">&quot;secondhalf&quot;</span></code> refer, as might be expected, to slices containing the
+first half and second half of the file names.</p></li>
+<li><p><strong>dooffset</strong> – Correct for the offset. Defaults to <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p></li>
+<li><p><strong>dotrim</strong> – Trim the image. Defaults to <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p></li>
+<li><p><strong>dodark</strong> – Subtract a dark. Defaults to <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p></li>
+<li><p><strong>doflat</strong> – Divided by a flat. Defaults to <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p></li>
+<li><p><strong>dosplit</strong> – Split into planes. Defaults to <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p></li>
+<li><p><strong>dorotate</strong> – Rotated to the standard orientation. Defaults to <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p></li>
+<li><p><strong>demosaicingalgorithm</strong> – The demosaicing algorithm to use when splitting the image. The options are <code class="docutils literal notranslate"><span class="pre">&quot;independent-2x2&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;independent-3x3&quot;</span></code>. Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;independent-2x2&quot;</span></code>.</p></li>
+<li><p><strong>name</strong> – Standard logger parameter. Defaults to “getrawfitspaths”.</p></li>
+<li><p><strong>logger</strong> – Standard logger parameter. Defaults to None.</p></li>
+<li><p><strong>silent</strong> – Standard logger parameter. Defaults to False.</p></li>
+<li><p><strong>verbose</strong> – Standard logger parameter. Defaults to False.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>_description_</p>
+</dd>
+</dl>
+</dd></dl>
+
 </section>
 
 

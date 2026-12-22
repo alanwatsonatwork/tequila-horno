@@ -35,81 +35,322 @@
   <section id="module-horno.split">
 <span id="horno-split"></span><h1>horno.split<a class="headerlink" href="#module-horno.split" title="Link to this heading">¶</a></h1>
 <p>The <a class="reference internal" href="#module-horno.split" title="horno.split"><code class="xref py py-mod docutils literal notranslate"><span class="pre">horno.split</span></code></a> module has procedures to handle split images.</p>
-<p>Unsplit images are 2D images with superpixels take through polarizing filters at
-0, 45, 90, and 135 degrees. They have the same format as trimmed, raw Polarsens™
-images (but may have undergone additional processing beyond trimming).</p>
-<p>Split images are 3D arrays with (I,Q,U) planes each of which is a 2D array.
-Split images are more convenient for stacking.</p>
+<p>Combined or unsplit images are 2D images with pixels with polarizing filters at
+0, 45, 90, and 135 degrees mixed spatially. They have the same format as
+trimmed, raw Polarsens™ images (but may have undergone additional processing
+beyond trimming).</p>
+<p>Split images are 3D arrays with the 0, 45, 90, and 135 degree planes separated.
+Each plane is a 2D array. They also have corresponding variance planes. Split
+images are more convenient for aligning and rotating.</p>
 <dl class="py function">
-<dt class="sig sig-object py" id="horno.split.dataI">
-<span class="sig-prename descclassname"><span class="pre">horno.split.</span></span><span class="sig-name descname"><span class="pre">dataI</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.split.dataI" title="Link to this definition">¶</a></dt>
-<dd><p>Return the I plane of a split image.</p>
+<dt class="sig sig-object py" id="horno.split.I">
+<span class="sig-prename descclassname"><span class="pre">horno.split.</span></span><span class="sig-name descname"><span class="pre">I</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.split.I" title="Link to this definition">¶</a></dt>
+<dd><p>Return the calculated I of a split image.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>data</strong> – A split image.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The I plane of the given data image.</p>
+<dd class="field-even"><p>The calculated I of the given data image.</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="horno.split.dataQ">
-<span class="sig-prename descclassname"><span class="pre">horno.split.</span></span><span class="sig-name descname"><span class="pre">dataQ</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.split.dataQ" title="Link to this definition">¶</a></dt>
-<dd><p>Return the Q plane of a split image.</p>
+<dt class="sig sig-object py" id="horno.split.Ivariance">
+<span class="sig-prename descclassname"><span class="pre">horno.split.</span></span><span class="sig-name descname"><span class="pre">Ivariance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.split.Ivariance" title="Link to this definition">¶</a></dt>
+<dd><p>Return the calculated I variance of a split image.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>data</strong> – A split image.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The Q plane of the given data image.</p>
+<dd class="field-even"><p>The calculated I variance of the given data image.</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="horno.split.dataU">
-<span class="sig-prename descclassname"><span class="pre">horno.split.</span></span><span class="sig-name descname"><span class="pre">dataU</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.split.dataU" title="Link to this definition">¶</a></dt>
-<dd><p>Return the U plane of a split image.</p>
+<dt class="sig sig-object py" id="horno.split.Q">
+<span class="sig-prename descclassname"><span class="pre">horno.split.</span></span><span class="sig-name descname"><span class="pre">Q</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.split.Q" title="Link to this definition">¶</a></dt>
+<dd><p>Return the calculated Q of a split image.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>data</strong> – A split image.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The U plane of the given data image.</p>
+<dd class="field-even"><p>The calculated Q of the given data image.</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="horno.split.makedataIQU">
-<span class="sig-prename descclassname"><span class="pre">horno.split.</span></span><span class="sig-name descname"><span class="pre">makedataIQU</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dataI</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataQ</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataU</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.split.makedataIQU" title="Link to this definition">¶</a></dt>
-<dd><p>Return a split image with (I,Q,U) planes.</p>
+<dt class="sig sig-object py" id="horno.split.Qvariance">
+<span class="sig-prename descclassname"><span class="pre">horno.split.</span></span><span class="sig-name descname"><span class="pre">Qvariance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.split.Qvariance" title="Link to this definition">¶</a></dt>
+<dd><p>Return the calculated Q variance of a split image.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – A split image.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The calculated Q variance of the given data image.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="horno.split.U">
+<span class="sig-prename descclassname"><span class="pre">horno.split.</span></span><span class="sig-name descname"><span class="pre">U</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.split.U" title="Link to this definition">¶</a></dt>
+<dd><p>Return the calculated U of a split image.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – A split image.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The calculated U of the given data image.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="horno.split.Uvariance">
+<span class="sig-prename descclassname"><span class="pre">horno.split.</span></span><span class="sig-name descname"><span class="pre">Uvariance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.split.Uvariance" title="Link to this definition">¶</a></dt>
+<dd><p>Return the calculated U variance of a split image.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – A split image.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The calculated U variance of the given data image.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="horno.split.makedata">
+<span class="sig-prename descclassname"><span class="pre">horno.split.</span></span><span class="sig-name descname"><span class="pre">makedata</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">meanA</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">meanB</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">meanC</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">meanD</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">varianceA</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">varianceB</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">varianceC</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">varianceD</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.split.makedata" title="Link to this definition">¶</a></dt>
+<dd><p>Return a split image corresponding to the given mean and variance planes.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>dataI</strong> – The I plane.</p></li>
-<li><p><strong>dataQ</strong> – The Q plane.</p></li>
-<li><p><strong>dataU</strong> – The U plane.</p></li>
+<li><p><strong>meanA</strong> – The mean A plane (0 degree).</p></li>
+<li><p><strong>meanB</strong> – The mean B plane (45 degree).</p></li>
+<li><p><strong>meanC</strong> – The mean C plane (90 degree).</p></li>
+<li><p><strong>meanD</strong> – The mean D plane (135 degree).</p></li>
+<li><p><strong>varianceA</strong> – The variance of the mean A plane.</p></li>
+<li><p><strong>varianceB</strong> – The variance of the mean B plane.</p></li>
+<li><p><strong>varianceC</strong> – The variance of the mean C plane.</p></li>
+<li><p><strong>varianceD</strong> – The variance of the mean D plane.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The split image with (I,Q,U) planes corresponding to the data parameters.</p>
+<dd class="field-even"><p>The split image with mean A, B, C, and D planes and the corresponding variances planes.</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="horno.split.makesplit">
-<span class="sig-prename descclassname"><span class="pre">horno.split.</span></span><span class="sig-name descname"><span class="pre">makesplit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.split.makesplit" title="Link to this definition">¶</a></dt>
-<dd><p>Return a spit image with (I,Q,U) planes.</p>
+<dt class="sig sig-object py" id="horno.split.meanA">
+<span class="sig-prename descclassname"><span class="pre">horno.split.</span></span><span class="sig-name descname"><span class="pre">meanA</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.split.meanA" title="Link to this definition">¶</a></dt>
+<dd><p>Return the mean A plane of a split image.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>data</strong> – An unsplit image.</p>
+<dd class="field-odd"><p><strong>data</strong> – A split image.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The mean A plane of the given split image.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="horno.split.meanB">
+<span class="sig-prename descclassname"><span class="pre">horno.split.</span></span><span class="sig-name descname"><span class="pre">meanB</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.split.meanB" title="Link to this definition">¶</a></dt>
+<dd><p>Return the mean B plane of a split image.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – A split image.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The mean B plane of the given split image.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="horno.split.meanC">
+<span class="sig-prename descclassname"><span class="pre">horno.split.</span></span><span class="sig-name descname"><span class="pre">meanC</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.split.meanC" title="Link to this definition">¶</a></dt>
+<dd><p>Return the mean C plane of a split image.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – A split image.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The mean C plane of the given split image.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="horno.split.meanD">
+<span class="sig-prename descclassname"><span class="pre">horno.split.</span></span><span class="sig-name descname"><span class="pre">meanD</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.split.meanD" title="Link to this definition">¶</a></dt>
+<dd><p>Return the mean D plane of a split image.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – A split image.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The mean D plane of the given split image.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="horno.split.q">
+<span class="sig-prename descclassname"><span class="pre">horno.split.</span></span><span class="sig-name descname"><span class="pre">q</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.split.q" title="Link to this definition">¶</a></dt>
+<dd><p>Return the calculated q of a split image.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – A split image.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The calculated q of the given data image.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="horno.split.qvariance">
+<span class="sig-prename descclassname"><span class="pre">horno.split.</span></span><span class="sig-name descname"><span class="pre">qvariance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.split.qvariance" title="Link to this definition">¶</a></dt>
+<dd><p>Return the calculated q variance of a split image.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – A split image.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The calculated q variance of the given data image.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="horno.split.rotate">
+<span class="sig-prename descclassname"><span class="pre">horno.split.</span></span><span class="sig-name descname"><span class="pre">rotate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">angle</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.split.rotate" title="Link to this definition">¶</a></dt>
+<dd><p>Rotate a split image by a multiple of 90 degrees.</p>
+<p>Rotating a split image has two parts. First, a simple rotation of each plane
+of the array. Second, if the angle is an odd multiple of 90 degrees, the A
+and C planes and the B and D planes are interchanged.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>data</strong> – A split image.</p></li>
+<li><p><strong>angle</strong> – The rotation angle.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The split image rotated by the angle.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="horno.split.split">
+<span class="sig-prename descclassname"><span class="pre">horno.split.</span></span><span class="sig-name descname"><span class="pre">split</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">combinedmeandata</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">combinedvariancedata</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">demosaicingalgorithm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'independent-2x2'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.split.split" title="Link to this definition">¶</a></dt>
+<dd><p>Return a spit image corresponding to the combined (unsplit) mean and
+variance images.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>combineddata</strong> – A combined (unsplit) data image.</p></li>
+<li><p><strong>combineddatavariance</strong> – A combined (unsplit) data variance image.</p></li>
+</ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The corresponding split image.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="horno.split.u">
+<span class="sig-prename descclassname"><span class="pre">horno.split.</span></span><span class="sig-name descname"><span class="pre">u</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.split.u" title="Link to this definition">¶</a></dt>
+<dd><p>Return the calculated u of a split image.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – A split image.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The calculated u of the given data image.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="horno.split.uvariance">
+<span class="sig-prename descclassname"><span class="pre">horno.split.</span></span><span class="sig-name descname"><span class="pre">uvariance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.split.uvariance" title="Link to this definition">¶</a></dt>
+<dd><p>Return the calculated u variance of a split image.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – A split image.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The calculated u variance of the given data image.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="horno.split.varianceA">
+<span class="sig-prename descclassname"><span class="pre">horno.split.</span></span><span class="sig-name descname"><span class="pre">varianceA</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.split.varianceA" title="Link to this definition">¶</a></dt>
+<dd><p>Return the variance A plane of a split image.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – A split image.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The variance A plane of the given split image.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="horno.split.varianceB">
+<span class="sig-prename descclassname"><span class="pre">horno.split.</span></span><span class="sig-name descname"><span class="pre">varianceB</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.split.varianceB" title="Link to this definition">¶</a></dt>
+<dd><p>Return the variance B plane of a split image.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – A split image.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The variance B plane of the given split image.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="horno.split.varianceC">
+<span class="sig-prename descclassname"><span class="pre">horno.split.</span></span><span class="sig-name descname"><span class="pre">varianceC</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.split.varianceC" title="Link to this definition">¶</a></dt>
+<dd><p>Return the variance C plane of a split image.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – A split image.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The variance C plane of the given split image.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="horno.split.varianceD">
+<span class="sig-prename descclassname"><span class="pre">horno.split.</span></span><span class="sig-name descname"><span class="pre">varianceD</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.split.varianceD" title="Link to this definition">¶</a></dt>
+<dd><p>Return the variance D plane of a split image.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> – A split image.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The variance D plane of the given split image.</p>
 </dd>
 </dl>
 </dd></dl>

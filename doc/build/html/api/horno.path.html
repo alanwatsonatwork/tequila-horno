@@ -80,7 +80,7 @@
 <dl class="py function">
 <dt class="sig sig-object py" id="horno.path.getrawfitspaths">
 <span class="sig-prename descclassname"><span class="pre">horno.path.</span></span><span class="sig-name descname"><span class="pre">getrawfitspaths</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">relativepaths</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exposuretime</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">detectortemperature</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxdetectortemperature</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mindetectortemperature</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">readmode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fitspathsslice</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'getrawfitspaths'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">silent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#horno.path.getrawfitspaths" title="Link to this definition">¶</a></dt>
-<dd><p>Return an expanded and filtered list of raw FITS paths.</p>
+<dd><p>Return an expanded and filtered list of paths to FITS.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">relativefitspaths</span></code> argument will be expanded by <code class="xref py py-func docutils literal notranslate"><span class="pre">glob.glob()</span></code>
 relative to the directory set by <a class="reference internal" href="#horno.path.setrawfitsdirectory" title="horno.path.setrawfitsdirectory"><code class="xref py py-func docutils literal notranslate"><span class="pre">horno.path.setrawfitsdirectory()</span></code></a>.
 This expansion must give a list of names of FITS files or compressed FITS
@@ -89,9 +89,12 @@ files.</p>
 exposure time are eliminated from the list.</p>
 <p>If <code class="docutils literal notranslate"><span class="pre">readmode</span></code> is not <code class="docutils literal notranslate"><span class="pre">None</span></code>, then files which do not have that readmode
 are eliminated from the list.</p>
-<p>If <code class="docutils literal notranslate"><span class="pre">detectortemperature</span></code> is not <code class="docutils literal notranslate"><span class="pre">None</span></code>, then files for which the rounded detector temperature is not equal to the value are eliminated from the list.</p>
-<p>If <code class="docutils literal notranslate"><span class="pre">maxdetectortemperature</span></code> is not <code class="docutils literal notranslate"><span class="pre">None</span></code>, then files for which the  detector temperature is greater than the value are eliminated from the list.</p>
-<p>If <code class="docutils literal notranslate"><span class="pre">mindetectortemperature</span></code> is not <code class="docutils literal notranslate"><span class="pre">None</span></code>, then files for which the  detector temperature is less than the value are eliminated from the list.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">detectortemperature</span></code> is not <code class="docutils literal notranslate"><span class="pre">None</span></code>, then files for which the rounded
+detector temperature is not equal to the value are eliminated from the list.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">maxdetectortemperature</span></code> is not <code class="docutils literal notranslate"><span class="pre">None</span></code>, then files for which the
+detector temperature is greater than the value are eliminated from the list.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">mindetectortemperature</span></code> is not <code class="docutils literal notranslate"><span class="pre">None</span></code>, then files for which the
+detector temperature is less than the value are eliminated from the list.</p>
 <p>Finally, if <code class="docutils literal notranslate"><span class="pre">fitspathsslice</span></code> is not <code class="docutils literal notranslate"><span class="pre">None</span></code>, then this list is sliced.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -99,7 +102,7 @@ are eliminated from the list.</p>
 <li><p><strong>relativefitspaths</strong> – A pattern to be expanded by <code class="xref py py-func docutils literal notranslate"><span class="pre">glob.glob()</span></code>. The
 expansion must give a list of names of FITS files or compressed FITS
 files.</p></li>
-<li><p><strong>exposuretime</strong> – An number or <code class="docutils literal notranslate"><span class="pre">None</span></code>. If it is not <code class="docutils literal notranslate"><span class="pre">None</span></code>, then
+<li><p><strong>exposuretime</strong> – A number or <code class="docutils literal notranslate"><span class="pre">None</span></code>. If it is not <code class="docutils literal notranslate"><span class="pre">None</span></code>, then
 files whose exposure time is not equal to the value are eliminated from
 the expanded list.</p></li>
 <li><p><strong>detectortemperature</strong> – A number or <code class="docutils literal notranslate"><span class="pre">None</span></code>. If it is not <code class="docutils literal notranslate"><span class="pre">None</span></code>,
@@ -126,7 +129,7 @@ slices containing the first half and second half of the file names.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>An expanded, filtered, and sliced list of FITS file name.</p>
+<dd class="field-even"><p>An expanded, filtered, and sliced list of paths to FITS files.</p>
 </dd>
 </dl>
 </dd></dl>
