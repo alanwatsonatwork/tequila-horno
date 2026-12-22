@@ -216,55 +216,6 @@ def readflat(
     return data
 
 
-def writedark(
-    exposuretime,
-    detectortemperature,
-    readmode,
-    tag=None,
-    name="writedark",
-    logger=None,
-    silent=False,
-    verbose=False,
-):
-    logger = horno.log.getlogger(logger)
-    path = _darkpath(exposuretime, detectortemperature, readmode, tag)
-    data = _getdarkdata(exposuretime, detectortemperature, readmode)
-    if verbose or not silent:
-        logger(name, "writing %s." % (os.path.basename(path)))
-    horno.fits.writeproduct(
-        path,
-        data,
-        name=name,
-        logger=logger,
-        silent=silent,
-        verbose=verbose,
-    )
-    return
-
-
-def writeflat(
-    tag=None,
-    name="writeflat",
-    logger=None,
-    silent=False,
-    verbose=False,
-):
-    logger = horno.log.getlogger(logger)
-    path = _flatpath(tag)
-    data = _getflatdata()
-    if verbose or not silent:
-        logger(name, "writing %s." % (os.path.basename(path)))
-    horno.fits.writeproduct(
-        path,
-        data,
-        name=name,
-        logger=logger,
-        silent=silent,
-        verbose=verbose,
-    )
-    return
-
-
 ################################################################################
 
 
@@ -618,12 +569,14 @@ def makedark(
         horno.image.show(datamean, zscale=True)
 
     _setdarkdata(exposuretime, detectortemperature, readmode, datamean)
-    writedark(
-        exposuretime,
-        detectortemperature,
-        readmode,
-        tag,
-        name="makedark",
+
+    path = _darkpath(exposuretime, detectortemperature, readmode, tag)
+    if verbose or not silent:
+        logger(name, "writing %s." % (os.path.basename(path)))
+    horno.fits.writeproduct(
+        path,
+        datamean,
+        name=name,
         logger=logger,
         silent=silent,
         verbose=verbose,
@@ -916,9 +869,14 @@ def makeflat(
         logger(name, "estimated noise in flat is %.4f." % sigma)
 
     _setflatdata(datamean)
-    writeflat(
-        tag=tag,
-        name="makeflat",
+
+    path = _flatpath(tag)
+    if verbose or not silent:
+        logger(name, "writing %s." % (os.path.basename(path)))
+    horno.fits.writeproduct(
+        path,
+        datamean,
+        name=name,
         logger=logger,
         silent=silent,
         verbose=verbose,
