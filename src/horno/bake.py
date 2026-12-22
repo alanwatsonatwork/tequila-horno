@@ -103,6 +103,30 @@ def readdark(
     silent=False,
     verbose=False,
 ):
+    """
+    Read and return a dark image with the specified exposure time, detector
+    temperature, read mode, and tag.
+
+    The dark image is read from the directory specified by
+    ``horno.path.setdarkfitsdirectory`` and is stored in the global dark image
+    bank for use in reductions.
+
+    :param exposuretime: The exposure time of the dark image, in seconds.
+    :param detectortemperature: The detector temperature of the dark image, in
+        degrees Celsius.
+    :param readmode: The read mode of the dark image, as a string.
+    :param tag: An optional tag identifying the dark image. Defaults to
+        ``None``.
+
+    :param name: Standard logger parameter. Defaults to ``"readdark"``.
+    :param logger: Standard logger parameter. Defaults to ``None``.
+    :param silent: Standard logger parameter. Defaults to ``False``.
+    :param verbose: Standard logger parameter. Defaults to ``False``.
+
+    :raises FileNotFoundError: If no dark file matches the supplied parameters.
+
+    :return: The unsplit data array corresponding to the dark image.
+    """
 
     logger = horno.log.getlogger(logger)
 
@@ -146,6 +170,25 @@ def readflat(
     silent=False,
     verbose=False,
 ):
+    """
+    Read and return a flat image with the specified tag.
+
+    The flat image is read from the directory specified by
+    ``horno.path.setflatfitsdirectory`` and is stored in the global flat image
+    bank for use in reductions.
+
+    :param tag: An optional tag identifying the flat image. Defaults to
+        ``None``.
+
+    :param name: Standard logger parameter. Defaults to ``"readflat"``.
+    :param logger: Standard logger parameter. Defaults to ``None``.
+    :param silent: Standard logger parameter. Defaults to ``False``.
+    :param verbose: Standard logger parameter. Defaults to ``False``.
+
+    :raises FileNotFoundError: If no flat file matches the supplied parameters.
+
+    :return: The unsplit data array corresponding to the flat image.
+    """
     logger = horno.log.getlogger(logger)
 
     if tag is None:
@@ -394,12 +437,74 @@ def makedark(
     maxdetectortemperature=None,
     fitspathsslice=None,
     tag=None,
+    show=True,
     name="makedark",
     logger=None,
     silent=False,
     verbose=False,
-    show=True,
 ):
+    """
+    Make and return a dark image with the specified exposure time, detector
+    temperature, read mode, and tag.
+
+    The dark image is stored in the global dark image bank for use in reductions
+    and written to the directory specified by
+    ``horno.path.setdarkfitsdirectory`` from which it can be subsequently read
+    by ``horno.bake.readdark``.
+
+    :param fitspaths:
+        A pattern or list of patterns to be expanded by :func:`glob.glob`
+        relative to the directory set by :func:`horno.path.setrawfitsdirectory`.
+        The expansion must give a list of names of FITS files or compressed FITS
+        files.
+
+    :param exposuretime:
+        A number or ``None``. If it is not ``None``, then files whose exposure
+        time is not equal to the value are eliminated from the expanded list.
+
+    :param detectortemperature:
+        A number or ``None``. If it is not ``None``, then files whose rounded
+        detector temperature is not equal to the value are eliminated from the
+        expanded list.
+
+    :param mindetectortemperature:
+        A number or ``None``. If it is not ``None``, then files whose detector
+        temperature is less than the value are eliminated from the expanded
+        list.
+
+    :param maxdetectortemperature:
+        A number or ``None``. If it is not ``None``, then files whose detector
+        temperature is greater than the value are eliminated from the expanded
+        list.
+
+    :param readmode:
+        A read mode as a string or ``None``. If it is not ``None``, then files
+        whose read mode is not equal to the value are eliminated from the
+        expanded list.
+
+    :param fitspathsslice:
+        A slice, either of the string ``"firsthalf"`` or ``"secondhalf"``, or
+        ``None``. If it is not ``None``, then the expanded and filtered list is
+        sliced before being returned. The special values ``"firsthalf"`` or
+        ``"secondhalf"`` refer, as might be expected, to slices containing the
+        first half and second half of the file names.
+
+    :param tag: An optional tag identifying the dark image. Defaults to
+        ``None``.
+
+    :param show: Show the dark image using ``horno.image.show``. Defaults to
+        ``True``.
+
+    :param name: Standard logger parameter. Defaults to "makedark".
+    :param logger: Standard logger parameter. Defaults to None.
+    :param silent: Standard logger parameter. Defaults to ``False``.
+    :param verbose: Standard logger parameter. Defaults to ``False``.
+
+    :raises FileNotFoundError: If no dark files match the supplied parameters.
+    :raises RuntimeError: If no dark files are accepted.
+
+    :return: The unsplit data array corresponding to the dark image.
+    """
 
     exposuretime = round(exposuretime)
     detectortemperature = round(detectortemperature)
@@ -433,7 +538,7 @@ def makedark(
     )
 
     if len(fitspathlist) == 0:
-        raise RuntimeError("no dark files found.")
+        raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), fitspath)
         return
 
     if verbose or not silent:
@@ -510,9 +615,9 @@ def makedark(
         logger(name, "estimated noise in dark is %.2f DN." % sigma)
 
     if show:
-        horno.image.show(data, zscale=True)
+        horno.image.show(datamean, zscale=True)
 
-    _setdarkdata(exposuretime, detectortemperature, readmode, data)
+    _setdarkdata(exposuretime, detectortemperature, readmode, datamean)
     writedark(
         exposuretime,
         detectortemperature,
@@ -527,7 +632,7 @@ def makedark(
     if verbose or not silent:
         logger(name, "finished.")
 
-    return data
+    return datamean
 
 
 def makeflat(
@@ -545,6 +650,67 @@ def makeflat(
     silent=False,
     verbose=False,
 ):
+    """
+    Make and return a flat image with the specified tag.
+
+    The flat image is stored in the global flat image bank for use in reductions
+    and written to the directory specified by
+    ``horno.path.setflatfitsdirectory`` from which it can be subsequently read
+    by ``horno.bake.readflat``.
+
+    :param fitspaths:
+        A pattern or list of patterns to be expanded by :func:`glob.glob`
+        relative to the directory set by :func:`horno.path.setrawfitsdirectory`.
+        The expansion must give a list of names of FITS files or compressed FITS
+        files.
+
+    :param exposuretime:
+        A number or ``None``. If it is not ``None``, then files whose exposure
+        time is not equal to the value are eliminated from the expanded list.
+
+    :param detectortemperature:
+        A number or ``None``. If it is not ``None``, then files whose rounded
+        detector temperature is not equal to the value are eliminated from the
+        expanded list.
+
+    :param mindetectortemperature:
+        A number or ``None``. If it is not ``None``, then files whose detector
+        temperature is less than the value are eliminated from the expanded
+        list.
+
+    :param maxdetectortemperature:
+        A number or ``None``. If it is not ``None``, then files whose detector
+        temperature is greater than the value are eliminated from the expanded
+        list.
+
+    :param readmode:
+        A read mode as a string or ``None``. If it is not ``None``, then files
+        whose read mode is not equal to the value are eliminated from the
+        expanded list.
+
+    :param fitspathsslice:
+        A slice, either of the string ``"firsthalf"`` or ``"secondhalf"``, or
+        ``None``. If it is not ``None``, then the expanded and filtered list is
+        sliced before being returned. The special values ``"firsthalf"`` or
+        ``"secondhalf"`` refer, as might be expected, to slices containing the
+        first half and second half of the file names.
+
+    :param tag: An optional tag identifying the flat image. Defaults to
+        ``None``.
+
+    :param show: Show the flat image using ``horno.image.show``. Defaults to
+        ``True``.
+
+    :param name: Standard logger parameter. Defaults to "makeflat".
+    :param logger: Standard logger parameter. Defaults to None.
+    :param silent: Standard logger parameter. Defaults to ``False``.
+    :param verbose: Standard logger parameter. Defaults to ``False``.
+
+    :raises FileNotFoundError: If no flat files match the supplied parameters.
+    :raises RuntimeError: If no flat files are accepted.
+
+    :return: The unsplit data array corresponding to the flat image.
+    """
 
     logger = horno.log.getlogger(logger)
 
@@ -573,7 +739,7 @@ def makeflat(
     )
 
     if len(fitspathlist) == 0:
-        raise RuntimeError("no flat files found.")
+        raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), fitspath)
         return
 
     headerlist = []
@@ -668,6 +834,9 @@ def makeflat(
         ulist.append(u)
         plist.append(p)
 
+    if len(datalist) == 0:
+        raise RuntimeError("no files accepted.")
+
     if verbose or not silent:
         logger(name, "averaging %d flats with rejection." % (len(datalist)))
         for fitsbasename, median, q, u, p in zip(
@@ -679,30 +848,28 @@ def makeflat(
                 % (fitsbasename, median, q, u, p),
             )
 
-    flatdata, flatsigma = horno.image.clippedmeanandsigma(datalist, sigma=3, axis=0)
-
-    ############################################################################
+    datamean, datasigma = horno.image.clippedmeanandsigma(datalist, sigma=3, axis=0)
 
     if verbose or not silent:
         logger(name, "making mask.")
 
-    maskdata = np.ones(flatdata.shape, dtype="float32")
+    maskdata = np.ones(datamean.shape, dtype="float32")
 
     logger(name, "masking nan values.")
-    maskdata[np.isnan(flatdata)] = 0
+    maskdata[np.isnan(datamean)] = 0
 
     if verbose:
         logger(name, "masking inf values.")
-    maskdata[np.isinf(flatdata)] = 0
+    maskdata[np.isinf(datamean)] = 0
 
     if verbose:
         logger(name, "masking globally low pixels.")
-    maskdata[np.where(flatdata < 0.80)] = 0
+    maskdata[np.where(datamean < 0.80)] = 0
 
     if verbose:
         logger(name, "masking locally high or low pixels.")
-    low = horno.image.medianfilter(flatdata, 7)
-    high = flatdata / low
+    low = horno.image.medianfilter(datamean, 7)
+    high = datamean / low
     maskdata[np.where(high < 0.9)] = 0
     maskdata[np.where(high > 1.1)] = 0
 
@@ -725,8 +892,6 @@ def makeflat(
 
     horno.image.show(maskdata, zrange=True)
 
-    ############################################################################
-
     if verbose or not silent:
         logger(name, "making flat with mask.")
 
@@ -738,29 +903,31 @@ def makeflat(
 
     if verbose or not silent:
         logger(name, "averaging %d flats with rejection." % (len(maskeddatalist)))
-    flatdata, flatsigma = horno.image.clippedmeanandsigma(
+    datamean, datasigma = horno.image.clippedmeanandsigma(
         maskeddatalist, sigma=3, axis=0
     )
 
-    mean, sigma = horno.image.clippedmeanandsigma(flatdata, sigma=5)
+    mean, sigma = horno.image.clippedmeanandsigma(datamean, sigma=5)
     if verbose or not silent:
         logger(name, "flat is %.2f ± %.3f." % (mean, sigma))
 
-    sigma = horno.image.clippedmean(flatsigma, sigma=5) / math.sqrt(len(maskeddatalist))
+    sigma = horno.image.clippedmean(datasigma, sigma=5) / math.sqrt(len(maskeddatalist))
     if verbose or not silent:
         logger(name, "estimated noise in flat is %.4f." % sigma)
 
-    global _flatdata
-    _flatdata = flatdata
-    horno.image.show(_flatdata, zrange=True)
-    writeflat(tag=tag, name="makeflat", logger=logger, silent=silent, verbose=verbose)
-
-    ############################################################################
+    _setflatdata(datamean)
+    writeflat(
+        tag=tag,
+        name="makeflat",
+        logger=logger,
+        silent=silent,
+        verbose=verbose,
+    )
 
     if verbose or not silent:
         logger(name, "finished.")
 
-    return
+    return datamean
 
 
 def makeobjects(
@@ -784,7 +951,22 @@ def makeobjects(
     verbose=False,
 ):
     """
-    Return a list of reduced object headers and data arrays.
+    Return a list of reduced object images as headers and data arrays.
+
+    The object images are selected by expanding ``fitspaths`` and then filtering
+    according to ``exposuretime``, ``detectortemperature``,
+    ``mindetectortemperature``,  ``maxdetectortemperature``, ``readmode``, and
+    ``fitspathsslice``.
+
+    Each selected object image is is read and reduced. By default, reduction
+    consists of removing the offset, trimming, subtracting an appropriate dark
+    with the same temperature, exposure time, and read mode, dividing by a flat
+    field, demosaicing into a split image, and rotating to the standard
+    orientation. These steps can ne individually enabled or disabled by the
+    parameters ``dooffset``, ``dotrim``, ``dodark``, ``doflat``, ``dosplit``,
+    and ``dorotate``.
+
+    The demosaicing algorithm can be selected by the ``demosaicalgorithm`` parameter.
 
     :param fitspaths:
         A pattern or list of patterns to be expanded by :func:`glob.glob`
@@ -801,14 +983,14 @@ def makeobjects(
         detector temperature is not equal to the value are eliminated from the
         expanded list.
 
-    :param maxdetectortemperature:
-        A number or ``None``. If it is not ``None``, then files whose detector
-        temperature is greater than the value are eliminated from the expanded
-        list.
-
     :param mindetectortemperature:
         A number or ``None``. If it is not ``None``, then files whose detector
         temperature is less than the value are eliminated from the expanded
+        list.
+
+    :param maxdetectortemperature:
+        A number or ``None``. If it is not ``None``, then files whose detector
+        temperature is greater than the value are eliminated from the expanded
         list.
 
     :param readmode:
@@ -818,8 +1000,8 @@ def makeobjects(
 
     :param fitspathsslice:
         A slice, either of the string ``"firsthalf"`` or ``"secondhalf"``, or
-        ``None``. If it is not ``None``, then the expanded and filtered list
-        is sliced before being returned. The special values ``"firsthalf"`` or
+        ``None``. If it is not ``None``, then the expanded and filtered list is
+        sliced before being returned. The special values ``"firsthalf"`` or
         ``"secondhalf"`` refer, as might be expected, to slices containing the
         first half and second half of the file names.
 
@@ -829,12 +1011,14 @@ def makeobjects(
     :param doflat: Divided by a flat. Defaults to ``True``.
     :param dosplit: Split into planes. Defaults to ``True``.
     :param dorotate: Rotated to the standard orientation. Defaults to ``True``.
-    :param demosaicingalgorithm: The demosaicing algorithm to use when splitting the image. The options are ``"independent-2x2"`` and ``"independent-3x3"``. Defaults to ``"independent-2x2"``.
+    :param demosaicingalgorithm: The demosaicing algorithm to use when splitting
+        the image. The options are ``"independent-2x2"`` and
+        ``"independent-3x3"``. Defaults to ``"independent-2x2"``.
 
     :param name: Standard logger parameter. Defaults to "getrawfitspaths".
     :param logger: Standard logger parameter. Defaults to None.
-    :param silent: Standard logger parameter. Defaults to False.
-    :param verbose: Standard logger parameter. Defaults to False.
+    :param silent: Standard logger parameter. Defaults to ``False``.
+    :param verbose: Standard logger parameter. Defaults to ``False``.
 
     :return: A list of headers and data arrays of the reduced object images.
     """

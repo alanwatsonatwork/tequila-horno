@@ -24,8 +24,8 @@ def setrawfitsdirectory(
     :param directory: The directory relative to which raw FITS files will be read.
     :param name: Standard logger parameter. Defaults to "setrawfitsdirectory".
     :param logger: Standard logger parameter. Defaults to None.
-    :param silent: Standard logger parameter. Defaults to False.
-    :param verbose: Standard logger parameter. Defaults to False.
+    :param silent: Standard logger parameter. Defaults to ``False``.
+    :param verbose: Standard logger parameter. Defaults to ``False``.
     """
 
     logger = horno.log.getlogger(logger)
@@ -55,8 +55,8 @@ def setdarkfitsdirectory(
         searched for, read, and written.
     :param name: Standard logger parameter. Defaults to "setdarkfitsdirectory".
     :param logger: Standard logger parameter. Defaults to None.
-    :param silent: Standard logger parameter. Defaults to False.
-    :param verbose: Standard logger parameter. Defaults to False.
+    :param silent: Standard logger parameter. Defaults to ``False``.
+    :param verbose: Standard logger parameter. Defaults to ``False``.
     """
 
     logger = horno.log.getlogger(logger)
@@ -86,8 +86,8 @@ def setflatfitsdirectory(
             be searched for, read, and written.
     :param name: Standard logger parameter. Defaults to "setdarkfitsdirectory".
     :param logger: Standard logger parameter. Defaults to None.
-    :param silent: Standard logger parameter. Defaults to False.
-    :param verbose: Standard logger parameter. Defaults to False.
+    :param silent: Standard logger parameter. Defaults to ``False``.
+    :param verbose: Standard logger parameter. Defaults to ``False``.
     """
 
     logger = horno.log.getlogger(logger)
@@ -200,8 +200,8 @@ def getrawfitspaths(
 
     :param name: Standard logger parameter. Defaults to "getrawfitspaths".
     :param logger: Standard logger parameter. Defaults to None.
-    :param silent: Standard logger parameter. Defaults to False.
-    :param verbose: Standard logger parameter. Defaults to False.
+    :param silent: Standard logger parameter. Defaults to ``False``.
+    :param verbose: Standard logger parameter. Defaults to ``False``.
 
     :return: An expanded, filtered, and sliced list of paths to FITS files.
     """

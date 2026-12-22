@@ -249,10 +249,10 @@ def show(
     :param data: A 2-d image.
     :param zmin: The minimum value of the z interval. Defaults to None.
     :param zmax: The maximum value of the z interval. Defaults to None.
-    :param zrange: If True, the z interval corresponds to the full range of the data. Defaults to False.
-    :param zscale: If True, the z interval is calculated ysing the zscale algoritm. Defaults to False.
+    :param zrange: If True, the z interval corresponds to the full range of the data. Defaults to ``False``.
+    :param zscale: If True, the z interval is calculated ysing the zscale algoritm. Defaults to ``False``.
     :param contrast: The contrast parameter for the zscale algorith. Defaults to 0.25.
-    :param small: If True, display the image as small. Defaults to False.
+    :param small: If True, display the image as small. Defaults to ``False``.
     :param aperturexy: A list of positions of primary apertures that should be marked on the graphic. The positions are specified as (x,y) pairs. Defaults to None.
     :param apertureradius: A list of radii for the primary apertures. Defaults to [].
     :param aperturecolor: The color in which the primary apertures should be marked. Defaults to "red".
@@ -262,8 +262,8 @@ def show(
     :param secondaperturecolor: The color in which the secondary apertures should be marked. Defaults to "blue".
     :param secondaperturealpha:  The opacity with which the secondary apertures should be marked. Defaults to 1.0.
     :param cmap: The color map, from the list of allowed matplotlib color maps. Defaults to "viridis".
-    :param invertcmap: If True, then invert the color map. Defaults to False
-    :param colorbar: If True, then draw a color bar. Defaults to True.
+    :param invertcmap: If True, then invert the color map. Defaults to ``False``
+    :param colorbar: If True, then draw a color bar. Defaults to ``True``.
     :param path: If not None, then also write the graphic to the named file. Defaults to None.
     """
 
